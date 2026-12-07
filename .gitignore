@@ -1,0 +1,34 @@
+# Configurações específicas de instalações
+**/.firebaserc
+**/firebase-config.local.js
+**/firestore.rules.local
+**/.env
+**/.env.*
+!**/.env.example
+**/*serviceAccount*.json
+**/*service-account*.json
+**/*credentials*.json
+**/*.pem
+**/*.pfx
+**/*.key
+# Backups e dados pessoais
+**/*backup*.json
+**/*Backup*.json
+**/backups/
+**/private/
+**/data/
+**/*.xlsx
+**/*.xls
+**/*.sqlite
+**/*.db
+# Build e cache
+**/.firebase/
+**/firebase-debug*.log
+**/node_modules/
+**/bin/
+**/obj/
+**/__pycache__/
+**/.venv/
+**/dist/
+**/build/
+**/*.zip

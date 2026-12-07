@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NocturneCouple — Contas do casal</title><style>/* Mapa de cor extraído; o logo usa cores literais e não depende destes tokens. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  --theme-background: #111019;
+  --theme-input: #15121C;
+  --theme-tab: #17131E;
+  --theme-header: #18131F;
+  --theme-panel: #1D1727;
+  --theme-control: #211A2C;
+  --theme-tab-selected: #241B2E;
+  --theme-track: #30233C;
+  --theme-button: #31223E;
+  --theme-selected: #382547;
+  --theme-hover: #49305C;
+  --theme-border: #49354F;
+  --theme-danger: #592D3D;
+  --theme-button-border: #644878;
+  --theme-button-pressed: #6B3D82;
+  --theme-status-idle: #6F6676;
+  --theme-primary: #70478A;
+  --theme-muted: #806D8D;
+  --theme-wine: #8E3B53;
+  --theme-footer: #8F7A9A;
+  --theme-purple: #A878D2;
+  --theme-secondary: #A996B5;
+  --theme-label: #C8B4D2;
+  --theme-highlight: #DCA3F5;
+  --theme-text: #F0DDF8;
+  --theme-selected-text: #FFFFFF;
+  --theme-primary-text: #F0DDF8;
+  --theme-danger-text: #F0DDF8;
+  --theme-toggle-track: #211A2C;
+  --theme-toggle-orb: #31223E;
+  --theme-toggle-cutout: #31223E;
+  --theme-sun: #F0C776;
+  --theme-bat: #70478A;
+  --theme-smoke1: #70478A;
+  --theme-smoke2: #A878D2;
+  --theme-smoke3: #806D8D;
+  --theme-smoke4: #DCA3F5;
+  --theme-status-recording: #DC465B;
+  --theme-status-playing: #A878D2;
+  --theme-status-paused: #DCA3F5;
+  --theme-status-clicking: #8E3B53;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-background: #D5D5D9;
+  --theme-input: #F3F3F5;
+  --theme-tab: #C9C9CE;
+  --theme-header: #D0D0D4;
+  --theme-panel: #E7E7EA;
+  --theme-control: #DCDCE0;
+  --theme-tab-selected: #F0F0F2;
+  --theme-track: #B9B9BF;
+  --theme-button: #D8D8DC;
+  --theme-selected: #C3C3C9;
+  --theme-hover: #C9C9CF;
+  --theme-border: #626269;
+  --theme-danger: #49494F;
+  --theme-button-border: #66666D;
+  --theme-button-pressed: #AFAFB6;
+  --theme-status-idle: #66666D;
+  --theme-primary: #34343A;
+  --theme-muted: #626269;
+  --theme-wine: #45454B;
+  --theme-footer: #55555C;
+  --theme-purple: #39393F;
+  --theme-secondary: #5C5C63;
+  --theme-label: #424248;
+  --theme-highlight: #29292F;
+  --theme-text: #202025;
+  --theme-selected-text: #202025;
+  --theme-primary-text: #F5F5F6;
+  --theme-danger-text: #F5F5F6;
+  --theme-toggle-track: #AFAFB5;
+  --theme-toggle-orb: #F1F1F3;
+  --theme-toggle-cutout: #F1F1F3;
+  --theme-sun: #39393F;
+  --theme-bat: #4A4A50;
+  --theme-smoke1: #4A4A50;
+  --theme-smoke2: #29292F;
+  --theme-smoke3: #76767D;
+  --theme-smoke4: #3D3D43;
+  --theme-status-recording: #55555C;
+  --theme-status-playing: #3F3F45;
+  --theme-status-paused: #68686F;
+  --theme-status-clicking: #48484E;
+}
+
+
+*{box-sizing:border-box}body{margin:0;background:var(--theme-background);color:var(--theme-text);font-size:14px}button,input{font:inherit}button{cursor:pointer}button,input{border-radius:4px}button:focus-visible,input:focus-visible{outline:2px solid var(--theme-highlight);outline-offset:2px}button{background:var(--theme-button);color:var(--theme-text);border:1px solid var(--theme-button-border);min-height:38px;padding:8px 12px}button:hover{border-color:var(--theme-purple);background:var(--theme-hover)}button.primary{background:var(--theme-primary);color:var(--theme-primary-text);border-color:var(--theme-purple);font-weight:bold}button.primary:hover{filter:brightness(1.15)}input{background:var(--theme-input);border:1px solid var(--theme-border);color:var(--theme-text);padding:9px 10px;min-height:40px;width:100%;min-width:0}label{display:block;font-size:11px;color:var(--theme-label);margin-bottom:6px}header{border-bottom:1px solid var(--theme-border);background:var(--theme-header)}.head{max-width:1020px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;shape-rendering:crispEdges;flex:none}.brand{font-weight:bold;font-size:16px;letter-spacing:.4px}.brand span{color:var(--theme-purple)}.sub{font-size:11px;font-weight:normal;color:var(--theme-secondary);margin-top:3px;letter-spacing:0}.spacer{flex:1}.theme{font-size:19px;width:40px;padding:3px}.wrap{max-width:1020px;margin:auto;padding:27px 24px 18px}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.monthbar h1{margin:0;font-size:19px}.monthnav{display:flex;gap:6px;align-items:center}.monthnav input{width:180px;min-height:36px;padding:6px 8px}.monthnav button{min-height:36px;width:34px;padding:4px;font-size:19px}.card{background:var(--theme-panel);border:1px solid var(--theme-border);border-radius:5px}.balance{padding:20px 22px;display:flex;justify-content:space-between;gap:22px;align-items:center;margin-bottom:18px}.eyebrow{color:var(--theme-secondary);font-size:11px;letter-spacing:.8px;margin-bottom:7px}.result{font-size:clamp(17px,2.7vw,24px);color:var(--theme-highlight);font-weight:bold;line-height:1.3}.totals{display:flex;gap:21px;flex:none}.totals div+div{border-left:1px solid var(--theme-border);padding-left:21px}.totals small{display:block;color:var(--theme-secondary);font-size:11px;margin-bottom:6px}.totals strong{white-space:nowrap;font-size:16px}.entry{padding:16px 18px;margin-bottom:15px}.entry h2{font-size:13px;margin:0 0 13px;color:var(--theme-highlight)}form{display:grid;grid-template-columns:140px minmax(130px,1fr) 120px 142px auto;gap:10px;align-items:end}.field{min-width:0}.payers{display:flex;border:1px solid var(--theme-border);border-radius:4px;overflow:hidden;min-height:40px}.payers label{position:relative;flex:1;margin:0;cursor:pointer;display:flex}.payers label+label{border-left:1px solid var(--theme-border)}.payers input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.payers span{padding:10px 7px;display:block;text-align:center;width:100%;font-size:13px;color:var(--theme-secondary);background:var(--theme-input)}.payers input:checked+span{background:var(--theme-primary);color:var(--theme-primary-text);font-weight:bold}.payers input:focus-visible+span{outline:2px solid var(--theme-highlight);outline-offset:-3px}.submit{display:flex;gap:4px}.submit button{min-height:40px;white-space:nowrap}.cancel{padding:7px}.notice{font-size:12px;color:var(--theme-highlight);margin:10px 0 0}.notice:empty{display:none}.tablecard{overflow:hidden}.listhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--theme-border);gap:10px}.listhead h2{font-size:13px;margin:0;color:var(--theme-highlight)}.listhead span{font-size:11px;color:var(--theme-secondary)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th{background:var(--theme-header);color:var(--theme-secondary);font-weight:normal;font-size:11px;padding:10px 15px;white-space:nowrap}td{padding:12px 15px;border-bottom:1px solid var(--theme-border);font-size:13px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--theme-control)}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.date{white-space:nowrap;color:var(--theme-secondary)}.name{overflow-wrap:anywhere;max-width:350px}.tools{text-align:right;white-space:nowrap}.tools button{font-size:14px;min-height:30px;width:32px;padding:4px;background:transparent;border-color:transparent;color:var(--theme-secondary)}.tools button:hover{border-color:var(--theme-border);color:var(--theme-highlight)}.empty{text-align:center;color:var(--theme-secondary);padding:35px 12px}.person{white-space:nowrap}.foot{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--theme-secondary);flex-wrap:wrap}.foot button{border:0;padding:4px 0;min-height:0;background:none;font-size:11px;color:var(--theme-secondary);text-decoration:underline;text-underline-offset:3px}.foot button:hover{color:var(--theme-highlight)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.bat{position:fixed;top:15%;left:-65px;width:54px;opacity:.22;pointer-events:none;z-index:-1;animation:fly 28s linear infinite}.bat.b2{top:78%;animation-duration:38s;animation-delay:-18s}@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 120px))}}@media(prefers-reduced-motion:reduce){.bat{display:none}}@media(max-width:850px){form{grid-template-columns:1fr 1fr 1fr}.namefield{grid-column:span 2}.balance{flex-wrap:wrap}.totals{width:100%;padding-top:13px;border-top:1px solid var(--theme-border)}.submit button.primary{flex:1}}@media(max-width:550px){.head{padding:10px 14px}.wrap{padding:18px 12px}.monthbar{align-items:flex-start;flex-direction:column}.monthnav input{width:160px}.entry{padding:14px}.balance{padding:15px}.totals{gap:15px}.totals div+div{padding-left:15px}.totals strong{font-size:14px}form{grid-template-columns:1fr 1fr}.namefield{grid-column:1/-1;grid-row:1}.submit{grid-column:1/-1}th,td{padding:9px 8px}.tools button{width:26px}.tablewrap{overflow-x:auto}.name{min-width:105px}.brand{font-size:15px}}
+
+.loginwrap{max-width:420px;margin:42px auto;padding:0 16px}.login{padding:24px}.login h1{font-size:21px;margin:0 0 8px;color:var(--theme-highlight)}.login p{color:var(--theme-secondary);line-height:1.5}.login form{display:flex;flex-direction:column;align-items:stretch;gap:15px;margin-top:20px}.login .primary{width:100%}.login .notice{min-height:16px}.account{font-size:11px;color:var(--theme-secondary);white-space:nowrap}.logout{font-size:11px;min-height:34px;padding:5px 9px}button:disabled,input:disabled{opacity:.5;cursor:not-allowed}.offline{color:var(--theme-highlight)}.loading{padding:24px;text-align:center;color:var(--theme-secondary)}@media(max-width:550px){.account{display:none}.head{gap:6px}.logout{padding:4px 7px}.logo{width:32px;height:32px}.brand{font-size:13px}.theme{width:34px}.loginwrap{margin:28px auto}}</style><meta name="theme-color" content="#111019"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"></head><body><header><div class="head"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="15" width="7" height="3" fill="#49354F"/><rect x="3" y="12" width="7" height="3" fill="#49354F"/>
+          <rect x="1" y="18" width="9" height="3" fill="#70478A"/><rect x="5" y="21" width="7" height="3" fill="#49354F"/>
+          <rect x="24" y="15" width="7" height="3" fill="#49354F"/><rect x="22" y="12" width="7" height="3" fill="#49354F"/>
+          <rect x="22" y="18" width="9" height="3" fill="#70478A"/><rect x="20" y="21" width="7" height="3" fill="#49354F"/>
+          <rect x="7" y="12" width="7" height="8" fill="#70478A"/><rect x="18" y="12" width="7" height="8" fill="#70478A"/>
+          <rect x="9" y="14" width="3" height="5" fill="#08070D"/><rect x="20" y="14" width="3" height="5" fill="#08070D"/>
+          <rect x="6" y="17" width="20" height="10" fill="#70478A"/><rect x="8" y="18" width="16" height="8" fill="#08070D"/>
+          <rect x="10" y="25" width="12" height="3" fill="#08070D"/>
+          <rect x="11" y="20" width="2" height="3" fill="#DCA3F5"/><rect x="19" y="20" width="2" height="3" fill="#DCA3F5"/>
+          <rect x="15" y="23" width="2" height="2" fill="#8E3B53"/>
+          <rect x="18" y="1" width="5" height="2" fill="#70478A"/><rect x="15" y="3" width="7" height="2" fill="#70478A"/>
+          <rect x="13" y="5" width="9" height="2" fill="#A878D2"/><rect x="11" y="7" width="14" height="2" fill="#A878D2"/>
+          <rect x="9" y="9" width="17" height="2" fill="#A878D2"/><rect x="6" y="11" width="22" height="3" fill="#70478A"/>
+          <rect x="10" y="11" width="15" height="1" fill="#DCA3F5"/>
+        </svg><div class="brand">NOCTURNE <span>COUPLE</span><div class="sub" id="coupleNames">Contas compartilhadas</div></div><div class="spacer"></div><span class="account" id="account"></span><button class="logout" id="logout" type="button" hidden>Sair</button><button class="theme" id="theme" type="button" title="Alternar tema" aria-label="Alternar tema">☾</button></div></header><div id="loading" class="loading" role="status">Conectando ao NocturneCouple…</div><noscript>Ative o JavaScript para utilizar o aplicativo.</noscript><section class="loginwrap" id="loginPanel" hidden><div class="card login"><h1>Bem-vindos.</h1><p id="loginNames">Contas compartilhadas.</p><form id="loginForm"><div><label for="email">E-mail</label><input type="email" id="email" autocomplete="username" required></div><div><label for="password">Senha</label><input type="password" id="password" autocomplete="current-password" required></div><button class="primary" id="loginButton" type="submit">Entrar</button></form><p class="notice" id="loginMessage" role="status"></p></div></section><main class="wrap" id="app" hidden><div class="monthbar"><h1>Contas do mês</h1><div class="monthnav"><button id="prev" title="Mês anterior" aria-label="Mês anterior">‹</button><input type="month" id="month" aria-label="Mês de referência" min="0001-01" max="9999-12"><button id="next" title="Próximo mês" aria-label="Próximo mês">›</button></div></div><section class="card balance" aria-live="polite"><div><div class="eyebrow">SALDO DO MÊS</div><div class="result" id="result">Nenhum valor a acertar</div></div><div class="totals"><div><small id="totalOneLabel">Pessoa 1 pagou</small><strong id="ivanTotal">R$ 0,00</strong></div><div><small id="totalTwoLabel">Pessoa 2 pagou</small><strong id="juliaTotal">R$ 0,00</strong></div></div></section><section class="card entry"><h2 id="entryTitle">NOVO PAGAMENTO</h2><form id="form"><div class="field"><label for="date">Data</label><input id="date" type="date" min="0001-01-01" max="9999-12-31" required></div><div class="field namefield"><label for="name">O que foi pago?</label><input id="name" maxlength="150" placeholder="Ex.: mercado" required autocomplete="off"></div><div class="field"><label for="amount">Valor (R$)</label><input id="amount" inputmode="decimal" placeholder="0,00" required autocomplete="off"></div><div class="field"><label id="payerlabel">Quem pagou?</label><div class="payers" role="group" aria-labelledby="payerlabel"><label><input type="radio" name="payer" value="ivan" checked><span id="payerOne">Pessoa 1</span></label><label><input type="radio" name="payer" value="julia"><span id="payerTwo">Pessoa 2</span></label></div></div><div class="submit"><button class="primary" id="add" type="submit">+ Adicionar</button><button id="cancel" class="cancel" type="button" hidden aria-label="Cancelar edição">×</button></div></form><p id="message" class="notice" role="status"></p></section><section class="card tablecard"><div class="listhead"><h2>PAGAMENTOS</h2><span id="count">0 registros</span></div><div class="tablewrap"><table><thead><tr><th>Data</th><th>Pagamento</th><th>Pagante</th><th class="num">Valor</th><th><span class="sr">Ações</span></th></tr></thead><tbody id="rows"></tbody></table></div></section><footer class="foot"><span id="status">Conectando · Divisão 50/50</span><span><button id="backup" type="button">Backup</button> · <button id="restore" type="button">Importar backup</button><input id="file" type="file" accept="application/json,.json" hidden></span></footer></main><svg class="bat" viewBox="0 0 22 6" aria-hidden="true" fill="var(--theme-bat)" shape-rendering="crispEdges"><path d="M3 0h2v1h12V0h2v2h2v2h-2V3h-2v2h-2V4h-2v2h-2V5H8V4H6v1H4V3H2v1H0V2h3Z"/></svg><svg class="bat b2" viewBox="0 0 22 6" aria-hidden="true" fill="var(--theme-bat)" shape-rendering="crispEdges"><path d="M3 0h2v1h12V0h2v2h2v2h-2V3h-2v2h-2V4h-2v2h-2V5H8V4H6v1H4V3H2v1H0V2h3Z"/></svg><script type="module" src="/app.js"></script><script>setTimeout(function(){var el=document.getElementById("loading");if(!el.hidden)el.textContent="Se a conexão não for estabelecida, confira a internet e recarregue a página.";},12000);</script></body></html>
