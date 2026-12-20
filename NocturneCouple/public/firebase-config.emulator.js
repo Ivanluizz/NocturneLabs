@@ -15,6 +15,6 @@ export const allowed = {
 };
 
 export const names = {
-  ivan: "Ivan",
-  julia: "Júlia"
+  ivan: "Maxi",
+  julia: "Mini"
 };

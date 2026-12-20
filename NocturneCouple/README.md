@@ -71,3 +71,8 @@ A tarefa **NocturneCouple: Publicar no Firebase** prepara a distribuição, exec
 - `firestore.rules.example`: modelo para uma instalação própria.
 
 Não há alteração no esquema de pagamentos nem em suas regras de negócio. Os dados locais dos emuladores não são compartilhados com produção. Os arquivos privados de orientação e configuração não fazem parte do repositório público.
+### Seleção e histórico de exclusões
+
+Selecione os pagamentos do mês e use **Excluir selecionados**, ou exclua uma linha individualmente. Cada exclusão feita nesta versão registra, na mesma transação, o pagamento original, a conta responsável e a data e hora. A consulta fica em **Histórico**. Exclusões anteriores, ou feitas por versões antigas do aplicativo, não podem ser recuperadas automaticamente.
+
+O histórico exige as regras candidatas atualizadas do Firestore. Até que elas sejam revisadas e publicadas separadamente, a aplicação impede exclusões quando não consegue acessar o histórico. Valores e códigos internos existentes permanecem inalterados. A seleção é processada em lotes de até oito pagamentos; caso ocorra falha, a interface informa quantos já foram excluídos.

@@ -29,6 +29,20 @@ service cloud.firestore {
         && request.resource.data.rev == resource.data.rev + 1;
       allow delete: if member();
     }
+    match /deletionHistory/{entryId} {
+      allow read: if member();
+      allow create: if member()
+        && request.resource.data.keys().hasOnly(['paymentId','payment','deletedBy','deletedByEmail','deletedAt'])
+        && request.resource.data.keys().hasAll(['paymentId','payment','deletedBy','deletedByEmail','deletedAt'])
+        && request.resource.data.paymentId is string
+        && request.resource.data.paymentId.matches('[A-Za-z0-9_-]{1,128}')
+        && request.resource.data.deletedBy == request.auth.uid
+        && request.resource.data.deletedByEmail == request.auth.token.email
+        && request.resource.data.deletedAt == request.time
+        && request.resource.data.payment == get(/databases/$(database)/documents/payments/$(request.resource.data.paymentId)).data
+        && !existsAfter(/databases/$(database)/documents/payments/$(request.resource.data.paymentId));
+      allow update, delete: if false;
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }

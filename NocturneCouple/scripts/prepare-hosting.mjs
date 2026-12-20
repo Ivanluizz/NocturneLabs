@@ -26,9 +26,9 @@ for(const name of files)await copyFile(path.join(pub,name),path.join(out,name));
 const appPath=path.join(out,'app.js');
 let app=(await readFile(appPath,'utf8')).replaceAll('\r\n','\n');
 const host="const isLocalEmulatorHost=['localhost','127.0.0.1'].includes(location.hostname);";
-const configImport="const {config,allowed={},names={ivan:'Ivan',julia:'Júlia'}}=isLocalEmulatorHost?await import('./firebase-config.emulator.js'):await import('./firebase-config.production.js');";
+const configImport="const {config,allowed={},names={ivan:'Maxi',julia:'Mini'}}=isLocalEmulatorHost?await import('./firebase-config.emulator.js'):await import('./firebase-config.production.js');";
 if(!app.includes(host)||!app.includes(configImport))throw Error('Entrada da aplicação mudou; preparação precisa ser revisada.');
-app=app.replace(host,'const isLocalEmulatorHost=false;').replace(configImport,"const {config}=await import('./firebase-config.production.js'); const allowed={}; const names={ivan:'Ivan',julia:'Júlia'};");
+app=app.replace(host,'const isLocalEmulatorHost=false;').replace(configImport,"const {config}=await import('./firebase-config.production.js'); const allowed={}; const names={ivan:'Maxi',julia:'Mini'};");
 for(const [before,after] of [
  ["const emulatorProjectId='demo-nocturnecouple';\n",''],
  ["if(isLocalEmulatorHost&&config.projectId!==emulatorProjectId)throw new Error('A configuração local deve usar somente o projeto fictício demo-nocturnecouple.');\n",''],
