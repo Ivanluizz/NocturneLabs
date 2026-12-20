@@ -3,6 +3,7 @@
                       "rules":  "firestore.rules.local"
                   },
     "hosting":  {
+                    "site":  "nocturnelabs",
                     "public":  "dist/hosting",
                     "ignore":  [
                                    "firebase.json",

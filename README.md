@@ -10,7 +10,7 @@ Priorizamos ferramentas simples, úteis, seguras e fáceis de manter. A assinatu
 
 | Projeto | Descrição | Tecnologias | Documentação |
 | --- | --- | --- | --- |
-| NocturneCouple 3.0 | Despesas compartilhadas com divisão ajustável e sincronização em tempo real. | JavaScript modular, Firebase Authentication, Cloud Firestore e Firebase Hosting; SDK Web carregado por CDN. | [README do NocturneCouple](NocturneCouple/README.md) |
+| [NocturneCouple 3.0](https://nocturnelabs.web.app/) | Despesas compartilhadas com divisão ajustável e sincronização em tempo real. | JavaScript modular, Firebase Authentication, Cloud Firestore e Firebase Hosting; SDK Web carregado por CDN. | [README do NocturneCouple](NocturneCouple/README.md) |
 | NocturneMacro 1.0.0 | Aplicativo desktop para automação local e gravação/reprodução de ações do mouse no Windows. | C#, WPF e .NET 10; testes xUnit. | [README do NocturneMacro](NocturneMacro/README.md) |
 
 ## Começar
@@ -27,7 +27,7 @@ Para o Macro, execute **NocturneMacro: Executar aplicativo** ou pressione F5. As
 
 Disponibilize Git, Node.js, npm, Firebase CLI, Java 21 e .NET SDK 10 no PATH. Reinicie o VS Code depois de alterar o PATH e execute **NocturneLabs: Verificar ambiente**.
 
-A publicação do Couple está bloqueada até existir uma solução que não exponha a configuração particular ao Hosting.
+O NocturneCouple usa o site principal https://nocturnelabs.web.app/; o endereço anterior permanece disponível como contingência. A publicação manual passa pelas validações do projeto.
 
 ## Contribuição e distribuição
 

@@ -21,4 +21,4 @@ const env={...process.env,GCLOUD_PROJECT:'demo-nocturnecouple',FIREBASE_AUTH_EMU
 for(const key of ['GOOGLE_APPLICATION_CREDENTIALS','FIREBASE_CONFIG','FIREBASE_WEBAPP_CONFIG'])delete env[key];
 const result=spawnSync(process.execPath,[path.join(root,'tests','firestore-rules-emulator.mjs')],{cwd:root,env,stdio:'inherit'});
 if(result.error||result.status!==0)throw Error('Teste isolado das regras falhou.');
-console.log('Candidata aprovada contra o snapshot consultado; publicação posterior das regras não foi verificada.');
+console.log('Candidata aprovada contra o snapshot original; as regras vigentes são verificadas separadamente.');

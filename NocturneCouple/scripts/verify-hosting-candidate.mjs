@@ -1,14 +1,26 @@
-// Inspeção da distribuição gerada, sem contato com serviços de produção.
+// Inspeção da distribuição e consulta de leitura das regras vigentes.
 import {readFile,readdir} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dist=path.join(root,'dist','hosting');
 const files=['index.html','app.js','money.js','nocturne-action-glyphs.js','nocturne-dialog.js','nocturne-motion.css','nocturne-motion.js','manifest.webmanifest','icon-192.png','icon-512.png','sw.js','firebase-config.production.js'];
 const actual=await readdir(dist,{withFileTypes:true});
 if(actual.some(e=>!e.isFile())||actual.map(e=>e.name).sort().join('|')!==[...files].sort().join('|'))throw Error('Lista de arquivos distribuídos incompleta ou com arquivos inesperados.');
+const manifest=JSON.parse(await readFile(path.join(root,'artifacts','hosting-build-manifest.local.json'),'utf8'));
+const sources=[...files.filter(name=>name!=='firebase-config.production.js'),'firebase-config.local.js'];
+if(Object.keys(manifest.source??{}).sort().join('|')!==sources.sort().join('|')||Object.keys(manifest.output??{}).sort().join('|')!==[...files].sort().join('|'))throw Error('Manifesto de preparação incompleto.');
+const hash=async file=>createHash('sha256').update(await readFile(file)).digest('hex');
+for(const name of sources)if(await hash(path.join(root,'public',name))!==manifest.source[name])throw Error('Código-fonte alterado após preparação; gere a distribuição novamente: '+name);
+for(const name of files)if(await hash(path.join(dist,name))!==manifest.output[name])throw Error('Distribuição alterada após preparação: '+name);
 const hosting=JSON.parse(await readFile(path.join(root,'firebase.json'),'utf8'));
-if(hosting.hosting?.public!=='dist/hosting')throw Error('firebase.json não aponta para a distribuição validada.');
+if(Array.isArray(hosting.hosting)||hosting.hosting?.site!=='nocturnelabs'||hosting.hosting?.target||hosting.hosting?.public!=='dist/hosting')throw Error('firebase.json não aponta exclusivamente para o site e a distribuição esperados.');
+const sites=spawnSync(process.env.ComSpec??'cmd.exe',['/d','/s','/c','firebase.cmd hosting:sites:list --project nocturnecouple-a2e08 --json'],{cwd:root,encoding:'utf8',windowsHide:true});
+if(sites.error||sites.status!==0)throw Error('Não foi possível confirmar o site no projeto; Hosting bloqueado.');
+let listing;try{listing=JSON.parse(sites.stdout)}catch{throw Error('A lista de sites não retornou JSON válido; Hosting bloqueado.');}
+if(listing.status!=='success'||!listing.result?.sites?.some(s=>s.name==='projects/nocturnecouple-a2e08/sites/nocturnelabs'&&s.defaultUrl==='https://nocturnelabs.web.app'))throw Error('Site de destino não confirmado no projeto; Hosting bloqueado.');
+console.log('Destino de Hosting confirmado: nocturnelabs.');
 const privateConfig=await import(pathToFileURL(path.join(root,'public','firebase-config.local.js')).href);
 const candidate=await import(pathToFileURL(path.join(dist,'firebase-config.production.js')).href+'?verify=1');
 const publicKeys=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'];
@@ -30,5 +42,6 @@ if(!app.includes('const isLocalEmulatorHost=false;')||/firebase-config\.emulator
 console.log('Hosting: arquivos, imports, sintaxe e configuração pública aprovados.');
 const rules=spawnSync(process.execPath,[path.join(root,'scripts','verify-rules-candidate.mjs')],{cwd:root,stdio:'inherit'});
 if(rules.error||rules.status!==0)throw Error('Candidata de regras não validada; Hosting bloqueado.');
-console.log('BLOQUEIO SEPARADO: o snapshot consultado das regras publicadas não aceita ivanShare; a publicação das regras ainda precisa ser autorizada e confirmada antes do Hosting.');
-process.exitCode=2;
+const published=spawnSync(process.execPath,[path.join(root,'scripts','verify-published-rules.mjs')],{cwd:root,stdio:'inherit'});
+if(published.error||published.status!==0)throw Error('Não foi possível confirmar as regras vigentes; Hosting bloqueado.');
+console.log('Pré-deploy aprovado.');

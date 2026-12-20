@@ -2,6 +2,8 @@
 
 Aplicativo web para registrar despesas compartilhadas por duas pessoas, dividir cada despesa entre duas pessoas e sincronizar pagamentos em tempo real. Valores são armazenados como centavos inteiros. Os códigos internos de pagador e o esquema do Firestore permanecem compatíveis com a edição pública existente.
 
+Endereço principal: https://nocturnelabs.web.app/. O endereço https://nocturnecouple-a2e08.web.app/ permanece como contingência.
+
 ## Divisão de despesas
 
 Informe o valor total, quem pagou e a parte de cada pessoa. O preenchimento inicial divide o total igualmente; altere uma das partes para ajustar a outra. As duas partes devem somar o total. Digite os algarismos dos valores para preencher a máscara em reais: por exemplo, ``4000`` resulta em ``R$ 40,00``. Os valores são armazenados em centavos.
@@ -54,11 +56,11 @@ Esses dois arquivos são locais e ignorados pelo Git. Nunca coloque credenciais 
 
 A partir da pasta `NocturneCouple`, execute `node scripts/prepare-hosting.mjs`. O procedimento prepara `dist/hosting` com uma lista explícita de arquivos e gera `firebase-config.production.js` apenas com os campos públicos do SDK. Os arquivos privados e exclusivos dos emuladores ficam fora do pacote. O ambiente local continua usando `firebase.emulators.json` e o Live Reload.
 
-Execute `node scripts/verify-hosting-candidate.mjs` para verificar o conteúdo gerado. A verificação apresenta separadamente o bloqueio das regras de produção ainda incompatíveis com `ivanShare` e termina com código 2. Execute também `node scripts/test-hosting-candidate.mjs` para inicializar os arquivos distribuídos em um navegador isolado: as chamadas ao SDK são simuladas e a rede externa é bloqueada. Esse teste não substitui testes reais de regras e não usa dados de produção.
+Execute `node scripts/verify-hosting-candidate.mjs` para verificar o conteúdo gerado. A verificação testa a candidata nos emuladores e consulta as regras publicadas usando a sessão autenticada do Firebase CLI. O deploy é bloqueado se a consulta falhar ou as regras vigentes diferirem da candidata. Execute também `node scripts/test-hosting-candidate.mjs` para inicializar os arquivos distribuídos em um navegador isolado: as chamadas ao SDK são simuladas e a rede externa é bloqueada. Esse teste não substitui testes reais de regras e não usa dados de produção.
 
 Na distribuição, a autorização é confirmada no servidor pelo Firestore após a autenticação; UIDs não são enviados como mapa público. Na primeira inclusão após entrar, selecione explicitamente quem pagou; as próximas inclusões na mesma sessão reutilizam a última escolha. O login e a seleção de qualquer pagante continuam disponíveis para os dois usuários.
 
-A tarefa **NocturneCouple: Publicar no Firebase** apenas prepara e verifica; ela permanece bloqueada e não executa deploy. O uso direto da CLI não executa automaticamente essa verificação: não publique até que as regras tenham sido revisadas e autorizadas. Não há deploy automático de regras.
+A tarefa **NocturneCouple: Publicar no Firebase** prepara a distribuição, executa as verificações e pede confirmação explícita do projeto, do site e da publicação antes de enviar somente o Hosting. O uso direto da CLI não executa automaticamente essas verificações. A tarefa não publica regras.
 
 ## Estrutura e testes
 

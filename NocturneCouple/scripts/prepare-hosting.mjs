@@ -1,6 +1,7 @@
 // Prepara somente arquivos explicitamente permitidos; não executa deploy.
 import {copyFile,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pub=path.join(root,'public'),out=path.join(root,'dist','hosting');
@@ -34,4 +35,10 @@ if(nullStart<0||localCheck<0||prodCheck<0)throw Error('Fluxo local de autentica�
 app=app.slice(0,nullStart)+"if(!current){$('loginPanel').hidden=false;$('loginMessage').textContent=denied?'Esta conta não está autorizada.':authorizationFailure;authorizationFailure='';return;}"+app.slice(prodCheck);
 await writeFile(appPath,app,'utf8');
 await writeFile(path.join(out,'firebase-config.production.js'),'export const config = '+JSON.stringify(safe,null,2)+';\n','utf8');
+const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
+const sourceHashes={};for(const name of files)sourceHashes[name]=await hash(path.join(pub,name));
+sourceHashes['firebase-config.local.js']=await hash(path.join(pub,'firebase-config.local.js'));
+const outputHashes={};for(const name of expected)outputHashes[name]=await hash(path.join(out,name));
+await mkdir(path.join(root,'artifacts'),{recursive:true});
+await writeFile(path.join(root,'artifacts','hosting-build-manifest.local.json'),JSON.stringify({source:sourceHashes,output:outputHashes},null,2)+'\n',{mode:0o600});
 console.log('Distribuição preparada em dist/hosting; nenhum arquivo particular foi copiado.');
