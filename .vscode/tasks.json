@@ -334,6 +334,66 @@
                       "problemMatcher":  [
 
                                          ]
+                  },
+                  {
+                      "label":  "NocturneCouple: Preparar distribuição",
+                      "type":  "process",
+                      "command":  "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-Command",
+                                   "$env:Path=[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027User\u0027)+\u0027;\u0027+[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027Machine\u0027); if ($env:NOCTURNE_TASK_ARG) { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT $env:NOCTURNE_TASK_ARG } else { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT }; exit $LASTEXITCODE"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}\\NocturneCouple",
+                                      "env":  {
+                                                  "NOCTURNE_TASK_SCRIPT":  "${workspaceFolder}\\NocturneCouple\\scripts\\prepare-hosting.mjs",
+                                                  "NOCTURNE_TASK_ARG":  ""
+                                              }
+                                  },
+                      "problemMatcher":  [
+
+                                         ]
+                  },
+                  {
+                      "label":  "NocturneCouple: Validar distribuição",
+                      "type":  "process",
+                      "command":  "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-Command",
+                                   "$env:Path=[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027User\u0027)+\u0027;\u0027+[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027Machine\u0027); if ($env:NOCTURNE_TASK_ARG) { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT $env:NOCTURNE_TASK_ARG } else { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT }; exit $LASTEXITCODE"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}\\NocturneCouple",
+                                      "env":  {
+                                                  "NOCTURNE_TASK_SCRIPT":  "${workspaceFolder}\\NocturneCouple\\scripts\\verify-hosting-candidate.mjs",
+                                                  "NOCTURNE_TASK_ARG":  ""
+                                              }
+                                  },
+                      "problemMatcher":  [
+
+                                         ]
+                  },
+                  {
+                      "label":  "NocturneCouple: Testar inicialização isolada",
+                      "type":  "process",
+                      "command":  "${env:SystemRoot}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                      "args":  [
+                                   "-NoProfile",
+                                   "-Command",
+                                   "$env:Path=[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027User\u0027)+\u0027;\u0027+[Environment]::GetEnvironmentVariable(\u0027Path\u0027,\u0027Machine\u0027); if ($env:NOCTURNE_TASK_ARG) { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT $env:NOCTURNE_TASK_ARG } else { \u0026 node.exe $env:NOCTURNE_TASK_SCRIPT }; exit $LASTEXITCODE"
+                               ],
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}\\NocturneCouple",
+                                      "env":  {
+                                                  "NOCTURNE_TASK_SCRIPT":  "${workspaceFolder}\\NocturneCouple\\scripts\\test-hosting-candidate.mjs",
+                                                  "NOCTURNE_TASK_ARG":  ""
+                                              }
+                                  },
+                      "problemMatcher":  [
+
+                                         ]
                   }
               ],
     "options":  {

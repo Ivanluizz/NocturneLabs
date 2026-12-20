@@ -50,9 +50,15 @@ Para executar ou publicar uma instalação própria, crie um projeto Firebase, h
 
 Esses dois arquivos são locais e ignorados pelo Git. Nunca coloque credenciais administrativas, senhas ou chaves de serviço na configuração web. O Firebase web config é configuração de cliente; as regras do Firestore controlam o acesso aos dados. Os nomes apresentados são configuráveis; preserve os códigos internos `ivan` e `julia` para manter a compatibilidade do esquema.
 
-## Publicação manual
+## Distribuição de Hosting
 
-A publicação está bloqueada: a aplicação de produção depende de configuração particular que não deve ser enviada ao Hosting. É necessário definir uma solução antes de liberar o deploy.
+A partir da pasta `NocturneCouple`, execute `node scripts/prepare-hosting.mjs`. O procedimento prepara `dist/hosting` com uma lista explícita de arquivos e gera `firebase-config.production.js` apenas com os campos públicos do SDK. Os arquivos privados e exclusivos dos emuladores ficam fora do pacote. O ambiente local continua usando `firebase.emulators.json` e o Live Reload.
+
+Execute `node scripts/verify-hosting-candidate.mjs` para verificar o conteúdo gerado. A verificação apresenta separadamente o bloqueio das regras de produção ainda incompatíveis com `ivanShare` e termina com código 2. Execute também `node scripts/test-hosting-candidate.mjs` para inicializar os arquivos distribuídos em um navegador isolado: as chamadas ao SDK são simuladas e a rede externa é bloqueada. Esse teste não substitui testes reais de regras e não usa dados de produção.
+
+Na distribuição, a autorização é confirmada no servidor pelo Firestore após a autenticação; UIDs não são enviados como mapa público. Na primeira inclusão após entrar, selecione explicitamente quem pagou; as próximas inclusões na mesma sessão reutilizam a última escolha. O login e a seleção de qualquer pagante continuam disponíveis para os dois usuários.
+
+A tarefa **NocturneCouple: Publicar no Firebase** apenas prepara e verifica; ela permanece bloqueada e não executa deploy. O uso direto da CLI não executa automaticamente essa verificação: não publique até que as regras tenham sido revisadas e autorizadas. Não há deploy automático de regras.
 
 ## Estrutura e testes
 
