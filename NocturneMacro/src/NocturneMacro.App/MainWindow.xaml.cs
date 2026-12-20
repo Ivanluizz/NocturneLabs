@@ -294,8 +294,8 @@ public partial class MainWindow : Window
         if (_effectsInitialized) return;
         _effectsInitialized = true;
 
-        string[] wingSpread = ["...##........##...", "..####......####..", ".##################.", "##..##.########.##..##", "....##..##..##..##....", "......##......##......"];
-        string[] wingFolded = ["......##..##......", "....##########....", "..################..", ".##..##.######.##..##.", ".....##..####..##.....", ".......##....##......."];
+        string[] wingSpread = ["#...........#..#...........#", "##.........######.........##", "###.......########.......###", "####.....##########.....####", "######..############..######", "############################", "############################", ".###.##################.###.", "..#...###.########.###...#..", ".......#...######...#.......", "............####............", ".............##............."];
+        string[] wingFolded = ["....#.......#..#.......#....", "...###.....######.....###...", "..#####...########...#####..", "..######.##########.######..", "...######################...", "....###.############.###....", ".....#...##########...#.....", "..........########..........", "..........########..........", "...........######...........", "............####............", ".............##............."];
         (string[] Open, string[] Folded)[] wingFrames = [(wingSpread, wingFolded), (wingFolded, wingSpread)];
 
         var width = Math.Max(1, BatLayer.ActualWidth);
@@ -319,7 +319,7 @@ public partial class MainWindow : Window
 
     private static (Canvas Root, Canvas OpenWings, Canvas FoldedWings, double Width) CreateBatSprite(string[] openPattern, string[] foldedPattern)
     {
-        const double pixel = 3;
+        const double pixel = 2;
         var width = Math.Max(openPattern.Concat(foldedPattern).Max(row => row.Length) * pixel, 48);
         var height = Math.Max(openPattern.Length, foldedPattern.Length) * pixel;
         var root = new Canvas { Width = width, Height = height, Opacity = 0.24, IsHitTestVisible = false, SnapsToDevicePixels = true };

@@ -25,18 +25,20 @@ await waitFor('http://127.0.0.1:5000/', 'Hosting Emulator');
 await waitFor('http://127.0.0.1:9099/', 'Authentication Emulator');
 await waitFor('http://127.0.0.1:8080/', 'Firestore Emulator');
 
-const nodeRoot = path.join(process.env.LOCALAPPDATA ?? '', 'Programs', 'NocturneLabs', 'toolchain', 'Node', 'node-v24.23.0-win-x64');
+const nodeRoot = path.dirname(process.execPath);
 const env = { ...process.env, PATH: [nodeRoot, path.join(process.env.APPDATA ?? '', 'npm'), process.env.PATH].join(path.delimiter), GCLOUD_PROJECT: projectId, FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:9099', FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080' };
 for (const key of ['GOOGLE_APPLICATION_CREDENTIALS', 'FIREBASE_CONFIG', 'FIREBASE_WEBAPP_CONFIG']) delete env[key];
-const npm = path.join(nodeRoot, 'npm.cmd');
 if (!existsSync(path.join(projectRoot, 'node_modules', 'firebase-admin', 'package.json'))) {
   const install = spawnSync(process.env.ComSpec ?? 'cmd.exe', ['/d', '/s', '/c', 'npm.cmd ci'], { cwd: projectRoot, env, stdio: 'inherit' });
   if (install.error || install.status !== 0) throw new Error('Falha ao restaurar as dependências auxiliares do projeto.');
 }
-if (!existsSync(npm)) throw new Error('npm.cmd não foi encontrado na instalação local do Node.js.');
 function run(script) {
   const result = spawnSync(process.execPath, [path.join(projectRoot, 'scripts', script)], { cwd: projectRoot, env, stdio: 'inherit' });
   if (result.error || result.status !== 0) throw new Error('Falha na etapa local ' + script + '.');
 }
 run('seed-emulator.mjs');
-if (process.argv.includes('--run-tests')) run('test-emulator.mjs');
+if (process.argv.includes('--run-tests')) {
+  const unit = spawnSync(process.execPath, ['--test', path.join(projectRoot, 'tests', 'money.test.mjs')], { cwd: projectRoot, env, stdio: 'inherit' });
+  if (unit.error || unit.status !== 0) throw new Error('Falha nos testes de formatação e valores.');
+  run('test-emulator.mjs');
+}

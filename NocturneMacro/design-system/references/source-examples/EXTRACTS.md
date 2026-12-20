@@ -84,15 +84,21 @@ Os demais canais de escala estão na tabela MOTION_SYSTEM.md. O método chama An
 Origem: src/NocturneMacro.App/MainWindow.xaml.cs, CreatePixelBatFrame.
 
 ~~~text
-...##........##...
-..####......####..
-.##################.
-##..##.########.##..##
-....##..##..##..##....
-......##......##......
+#...........#..#...........#
+##.........######.........##
+###.......########.......###
+####.....##########.....####
+######..############..######
+############################
+############################
+.###.##################.###.
+..#...###.########.###...#..
+.......#...######...#.......
+............####............
+.............##.............
 ~~~
 
-Cada caractere # gera Rectangle 3×3 DIP. A outra matriz e o posicionamento estão em PIXEL_ART_GUIDELINES.md e MOTION_SYSTEM.md.
+Cada caractere # gera Rectangle 2×2 DIP. A outra matriz e o posicionamento estão em PIXEL_ART_GUIDELINES.md e MOTION_SYSTEM.md.
 
 ## Persistência dos detalhes de origem
 

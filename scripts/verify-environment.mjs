@@ -5,8 +5,8 @@ import path from 'node:path';
 const local = process.env.LOCALAPPDATA ?? '';
 const app = process.env.APPDATA ?? '';
 const toolRoot = path.join(local, 'Programs', 'NocturneLabs', 'toolchain');
-const nodeRoot = path.join(toolRoot, 'Node', 'node-v24.23.0-win-x64');
-const env = { ...process.env, PATH: [path.join(local, 'dotnet'), path.join(toolRoot, 'Java', 'jdk-21.0.13.1+2', 'bin'), nodeRoot, path.join(app, 'npm'), path.join(toolRoot, 'GCM'), path.join(toolRoot, 'Git', 'cmd'), process.env.PATH].join(path.delimiter) };
+const nodeRoot = path.dirname(process.execPath);
+const env = { ...process.env, PATH: [path.join(local, 'dotnet'), nodeRoot, path.join(app, 'npm'), path.join(toolRoot, 'GCM'), path.join(toolRoot, 'Git', 'cmd'), process.env.PATH].join(path.delimiter) };
 function locate(preferred, command) {
   if (preferred && existsSync(preferred)) return preferred;
   const found = spawnSync('where.exe', [command], { encoding: 'utf8', env, windowsHide: true });
@@ -22,7 +22,7 @@ const checks = [
   ['Node.js', locate(path.join(nodeRoot, 'node.exe'), 'node.exe'), ['--version']],
   ['npm', locate(path.join(nodeRoot, 'npm.cmd'), 'npm.cmd'), ['--version']],
   ['Firebase CLI', locate(path.join(nodeRoot, 'firebase.cmd'), 'firebase.cmd'), ['--version']],
-  ['Java', locate(path.join(toolRoot, 'Java', 'jdk-21.0.13.1+2', 'bin', 'java.exe'), 'java.exe'), ['-version']],
+  ['Java', locate(null, 'java.exe'), ['-version']],
   ['.NET SDK', dotnetExe, ['--version']],
   ['VS Code', locate(null, 'code.cmd'), ['--version']]
 ];

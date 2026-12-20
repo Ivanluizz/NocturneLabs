@@ -9,7 +9,8 @@ service cloud.firestore {
     }
     function valid(d) {
       return d.keys().hasAll(['date','name','amount','payer','rev','createdBy','updatedBy','createdAt','updatedAt'])
-        && d.keys().hasOnly(['date','name','amount','payer','rev','createdBy','updatedBy','createdAt','updatedAt'])
+        && d.keys().hasOnly(['date','name','amount','payer','rev','createdBy','updatedBy','createdAt','updatedAt','ivanShare'])
+        && (!('ivanShare' in d) || (d.ivanShare is int && d.ivanShare >= 0 && d.ivanShare <= d.amount))
         && d.date is string && d.date.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
         && d.name is string && d.name.size() > 0 && d.name.size() <= 150
         && d.amount is int && d.amount > 0 && d.amount <= 100000000000

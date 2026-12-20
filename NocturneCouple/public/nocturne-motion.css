@@ -1,0 +1,96 @@
+/* Adaptação web dos tokens e movimentos do NocturneMacro. */
+body { isolation: isolate; min-height: 100vh; }
+body > header, body > main, body > .loginwrap, body > .loading { position: relative; z-index: 1; }
+body > .bat { display: none; }
+.nocturne-bats { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.nocturne-bat { position: absolute; left: 0; top: 0; width: 56px; height: 24px; opacity: .24; will-change: transform; }
+.nocturne-bat svg { position: absolute; width: 56px; height: 24px; shape-rendering: crispEdges; }
+.nocturne-bat .folded { visibility: hidden; }
+.nocturne-smoke { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.nocturne-smoke i { position: absolute; width: var(--size); height: var(--size); background: var(--color); animation: nocturne-smoke var(--life) ease-out forwards; }
+@keyframes nocturne-smoke { from { opacity: .82; transform: translate(0,0); } to { opacity: 0; transform: translate(var(--dx),var(--dy)); } }
+@keyframes nocturne-enter { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes nocturne-pulse { 0%,100% { opacity: 1; } 50% { opacity: .48; } }
+@keyframes nocturne-loading { 0%,100% { opacity: .28; transform: scale(1); } 50% { opacity: 1; transform: scale(1.25); } }
+.nocturne-enter { animation: nocturne-enter 230ms cubic-bezier(.215,.61,.355,1) both; }
+.nocturne-month { animation: nocturne-enter 230ms cubic-bezier(.215,.61,.355,1) both; }
+.loading::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 12px; background: var(--theme-purple); box-shadow: 8px 0 var(--theme-highlight), 16px 0 var(--theme-wine); animation: nocturne-loading 700ms steps(2,end) infinite; }
+button { border-radius: 3px; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 160ms ease; }
+button:active:not(:disabled) { background: var(--theme-button-pressed); transform: translateY(1px); }
+button:disabled, input:disabled { opacity: .42; }
+.tools button:hover:not(:disabled) { transform: scale(1.12); }
+.tools button[data-action="delete"] { color: #d65b70; }
+.tools button[data-action="delete"]:hover, .tools button[data-action="delete"]:focus-visible { color: #f0788d; }
+:root[data-theme="light"] .tools button[data-action="delete"] { color: #a42f45; }
+:root[data-theme="light"] .tools button[data-action="delete"]:hover, :root[data-theme="light"] .tools button[data-action="delete"]:focus-visible { color: #842236; }
+tbody tr[data-row-id]:nth-child(even) { background: color-mix(in srgb, var(--theme-control) 55%, var(--theme-panel)); }
+tbody tr[data-row-id]:hover { background: var(--theme-control); }
+.payment-enter { animation: payment-enter 520ms cubic-bezier(.215,.61,.355,1) both; }
+.payment-exit { pointer-events: none; animation: payment-exit 520ms cubic-bezier(.55,.055,.675,.19) both; }
+.payment-exit td { animation: payment-collapse 540ms 130ms cubic-bezier(.55,.055,.675,.19) both; overflow: hidden; }
+@keyframes payment-enter { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes payment-exit { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(22px); } }
+@keyframes payment-collapse { to { padding-top: 0; padding-bottom: 0; height: 0; border-width: 0; line-height: 0; font-size: 0; } }
+.nocturne-dialog { position: fixed; width: min(430px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; color: var(--theme-text); background: var(--theme-panel); border: 1px solid var(--theme-border); border-radius: 0; font: inherit; }
+.nocturne-dialog::backdrop { background: rgba(8, 7, 13, .68); }
+.nocturne-dialog-header { display: flex; align-items: center; justify-content: space-between; height: 42px; padding-left: 16px; background: var(--theme-header); border: 0; }
+.nocturne-dialog-header h2 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--theme-highlight); font-size: 12px; }
+.nocturne-dialog-header .nocturne-dialog-close { width: 42px; height: 42px; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 18px; }
+.nocturne-dialog-header .nocturne-dialog-close:hover { background: var(--theme-hover); }
+.nocturne-dialog-content { padding: 18px 20px 20px; }
+.nocturne-dialog-content p { max-height: min(300px, 45dvh); overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.nocturne-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.nocturne-dialog-actions button { min-height: 36px; padding: 7px 14px; }
+.nocturne-dialog-actions .nocturne-dialog-danger { color: var(--theme-danger-text); background: var(--theme-danger); border-color: var(--theme-wine); }
+.nocturne-dialog-actions .nocturne-dialog-danger:hover { background: var(--theme-hover); }
+.nocturne-dialog-smoke { position: absolute; inset: 0; overflow: hidden; z-index: 2; pointer-events: auto; }
+.nocturne-dialog-smoke.is-clear { pointer-events: none; }
+.nocturne-dialog-smoke i { position: absolute; display: block; opacity: 0; }
+.nocturne-dialog-smoke .smoke-reveal { opacity: 1; animation: dialog-reveal 340ms linear forwards; }
+.nocturne-dialog-smoke .smoke-cover { animation: dialog-cover 230ms linear forwards; }
+.nocturne-dialog.is-closing { animation: dialog-fade 220ms linear forwards; }
+@keyframes dialog-reveal { to { opacity: 0; } }
+@keyframes dialog-cover { to { opacity: 1; } }
+@keyframes dialog-fade { to { opacity: 0; } }
+.action-glyph { width: 16px; height: 16px; display: block; margin: auto; shape-rendering: crispEdges; pointer-events: none; }
+.glyph-base, .glyph-animated { transition: opacity 200ms ease; }
+.glyph-base { opacity: 1; }
+.glyph-animated, .glyph-frame-b { opacity: 0; }
+.tools button:not(:disabled):is(:hover, :focus-visible) .glyph-base { opacity: 0; }
+.tools button:not(:disabled):is(:hover, :focus-visible) .glyph-animated { opacity: 1; }
+.tools button:not(:disabled):is(:hover, :focus-visible) .glyph-frame-a { animation: glyph-frame-a 340ms steps(1,end) infinite; }
+.tools button:not(:disabled):is(:hover, :focus-visible) .glyph-frame-b { animation: glyph-frame-b 340ms steps(1,end) infinite; }
+@keyframes glyph-frame-a { 0%,49.999% { opacity: 1; } 50%,100% { opacity: 0; } }
+@keyframes glyph-frame-b { 0%,49.999% { opacity: 0; } 50%,100% { opacity: 1; } }
+.card { border-radius: 4px; }
+.payers span { transition: background-color 120ms ease, color 120ms ease; }
+.payers label:hover span { background: var(--theme-hover); color: var(--theme-text); }
+.payers input:checked + span { background: var(--theme-primary); color: var(--theme-primary-text); }
+.theme { display: inline-grid; place-items: center; flex: none; width: 54px; height: 38px; min-height: 38px; padding: 0; border: 0; background: transparent; }
+.theme:hover, .theme:active:not(:disabled) { background: transparent; transform: none; }
+.theme-track { position: relative; display: block; width: 54px; height: 28px; border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-toggle-track); }
+.theme:hover .theme-track { border-color: var(--theme-purple); }
+.theme-orb { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border: 1px solid var(--theme-button-border); border-radius: 50%; background: var(--theme-toggle-orb); transition: transform 430ms cubic-bezier(.645,.045,.355,1); }
+:root[data-theme="light"] .theme-orb { transform: translateX(26px); }
+.theme-moon, .theme-sun { position: absolute; inset: -1px; width: 22px; height: 22px; transform-origin: center; }
+.theme-moon { opacity: 1; transform: rotate(0) scale(1); transition: opacity 220ms cubic-bezier(.645,.045,.355,1), transform 300ms cubic-bezier(.645,.045,.355,1); }
+.theme-sun { opacity: 0; transform: rotate(-75deg) scale(.45); transition: opacity 300ms 70ms cubic-bezier(.645,.045,.355,1), transform 380ms 70ms cubic-bezier(.645,.045,.355,1); }
+:root[data-theme="light"] .theme-moon { opacity: 0; transform: rotate(110deg) scale(.48); }
+:root[data-theme="light"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+.foot #status::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; background: var(--theme-purple); vertical-align: 1px; }
+.foot #status:not(:empty)::before { animation: nocturne-pulse 2s steps(2,end) infinite; }
+.entry form { grid-template-columns: minmax(125px,1fr) minmax(150px,1.5fr) repeat(3,minmax(95px,1fr)); }
+.entry form .submit { grid-column: auto; }
+@media (max-width: 850px) { .entry form { grid-template-columns: repeat(3,minmax(0,1fr)); } .entry form .submit { grid-column: auto; } }
+@media (max-width: 550px) { .entry form { grid-template-columns: repeat(2,minmax(0,1fr)); } .entry form .submit { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nocturne-bats, .nocturne-smoke { display: none; }
+  .nocturne-enter, .nocturne-month, .loading::before, .foot #status::before { animation: none; }
+  .theme-orb, .theme-moon, .theme-sun { transition: none; }
+  .payment-enter, .payment-exit, .payment-exit td { animation: none; }
+  .nocturne-dialog.is-closing, .nocturne-dialog-smoke i { animation: none; }
+  button, .payers span { transition: none; }
+  .glyph-base, .glyph-animated { transition: none; }
+  .tools button:not(:disabled):is(:hover, :focus-visible) .glyph-frame-a { animation: none; opacity: 1; }
+  .tools button:not(:disabled):is(:hover, :focus-visible) .glyph-frame-b { animation: none; opacity: 0; }
+}

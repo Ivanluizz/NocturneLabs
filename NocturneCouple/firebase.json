@@ -8,7 +8,9 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "firebase-config.emulator.js"
+      "firebase-config.emulator.js",
+      "firebase-config.local.js",
+      "nocturne-dev.local.json"
     ],
     "headers": [
       {

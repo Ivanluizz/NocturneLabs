@@ -115,8 +115,8 @@ button { cursor: pointer; }
   background: var(--theme-background);
 }
 .bat-field { position: absolute; z-index: 0; inset: 48px 0 36px; overflow: hidden; pointer-events: none; }
-.bat-sprite { position: absolute; width: 66px; height: 18px; opacity: .24; }
-.bat-sprite svg { position: absolute; inset: 0; width: 66px; height: 18px; shape-rendering: crispEdges; }
+.bat-sprite { position: absolute; width: 56px; height: 24px; opacity: .24; }
+.bat-sprite svg { position: absolute; inset: 0; width: 56px; height: 24px; shape-rendering: crispEdges; }
 .bat-sprite .folded { visibility: hidden; }
 .header, .footer, .content { position: relative; z-index: 1; }
 .header, .footer { background: var(--theme-header); }

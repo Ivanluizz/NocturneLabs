@@ -1,7 +1,4 @@
 {
-  "terminal.integrated.env.windows": {
-    "PATH": "${env:LOCALAPPDATA}\\dotnet;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Java\\jdk-21.0.13.1+2\\bin;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Node\\node-v24.23.0-win-x64;${env:APPDATA}\\npm;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\GCM;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Git\\cmd;${env:PATH}"
-  },
   "files.exclude": {
     "**/bin": true,
     "**/obj": true,
@@ -17,5 +14,8 @@
     "**/artifacts/**": true,
     "**/release/**": true
   },
-  "dotnet.defaultSolution": "NocturneMacro/NocturneMacro.slnx"
+  "dotnet.defaultSolution": "NocturneMacro/NocturneMacro.slnx",
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:LOCALAPPDATA}\\dotnet;${env:PATH}"
+  }
 }

@@ -1,4 +1,5 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { watch } from 'node:fs';
 import { createServer } from 'node:net';
 import { copyFile, lstat, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
@@ -14,16 +15,13 @@ const sourcePublic = path.join(projectRoot, 'public');
 const artifactsRoot = path.resolve(projectRoot, 'artifacts');
 const emulatorPublic = path.resolve(artifactsRoot, 'emulator-hosting');
 const localAppData = process.env.LOCALAPPDATA;
-const nodeRoot = path.join(localAppData ?? '', 'Programs', 'NocturneLabs', 'toolchain', 'Node', 'node-v24.23.0-win-x64');
-const javaBin = path.join(localAppData ?? '', 'Programs', 'NocturneLabs', 'toolchain', 'Java', 'jdk-21.0.13.1+2', 'bin');
-const firebaseCli = path.join(nodeRoot, 'firebase.cmd');
+const nodeRoot = path.dirname(process.execPath);
 const marker = path.join(localAppData ?? projectRoot, 'NocturneLabs', 'NocturneCouple', 'emulators.json');
 const config = JSON.parse(await readFile(path.join(projectRoot, 'firebase.emulators.json'), 'utf8'));
 
 if (projectId !== 'demo-nocturnecouple' || path.relative(artifactsRoot, emulatorPublic).startsWith('..') || config.hosting.public !== 'artifacts/emulator-hosting' || config.emulators.hosting.host !== '127.0.0.1' || config.emulators.auth.host !== '127.0.0.1' || config.emulators.firestore.host !== '127.0.0.1' || config.emulators.ui.host !== '127.0.0.1' || config.emulators.hub.host !== '127.0.0.1' || config.emulators.auth.port !== 9099 || config.emulators.firestore.port !== 8080 || config.emulators.hosting.port !== 5000) {
   throw new Error('A configuração do Emulator Suite não corresponde ao projeto e às portas locais esperados.');
 }
-if (!existsSync(firebaseCli)) throw new Error('Firebase CLI não encontrado na instalação local do NocturneLabs.');
 if (existsSync(marker)) throw new Error('Existe um marcador anterior. Use NocturneCouple: Parar ambiente local para conferir antes de iniciar outro.');
 
 async function isPortAvailable(port) {
@@ -65,12 +63,28 @@ async function mirrorDirectory(source, destination) {
     if (!kept.has(entry.name)) await rm(path.join(destination, entry.name), { recursive: true, force: true });
   }
 }
-await mirrorDirectory(sourcePublic, emulatorPublic);
+async function syncHosting() {
+  await mirrorDirectory(sourcePublic, emulatorPublic);
+  const version = randomUUID();
+  const indexPath = path.join(emulatorPublic, 'index.html');
+  const index = await readFile(indexPath, 'utf8');
+  const appPath = path.join(emulatorPublic, 'app.js');
+  const app = await readFile(appPath, 'utf8');
+  if (!index.includes('src="/app.js"') || !app.includes("import('./firebase-config.emulator.js')")) throw new Error('Entradas da aplicação local não encontradas.');
+  await writeFile(appPath, app.replace("import('./firebase-config.emulator.js')", `import('./firebase-config.emulator.js?dev=${version}')`));
+  const reload = `<script>(()=>{let current=${JSON.stringify(version)};setInterval(async()=>{try{const r=await fetch('/__nocturne_reload_version.txt',{cache:'no-store'});if(!r.ok)return;const next=await r.text();if(next!==current)location.reload();}catch{}},1000);})();</script>`;
+  if (!index.includes('</body>')) throw new Error('HTML local sem fechamento de body.');
+  await writeFile(indexPath, index.replace('src="/app.js"', `src="/app.js?dev=${version}"`).replace('</body>', reload + '</body>'));
+  await writeFile(path.join(emulatorPublic, '__nocturne_reload_version.txt'), version);
+}
+await syncHosting();
 console.log('Hosting local espelha public/ e omite firebase-config.local.js.');
 
 await mkdir(path.dirname(marker), { recursive: true });
-await writeFile(marker, JSON.stringify({ pid: process.pid, projectId, script: fileURLToPath(import.meta.url), startedUtc: new Date().toISOString() }, null, 2), { flag: 'wx' });
-const env = { ...process.env, PATH: [nodeRoot, javaBin, path.join(process.env.APPDATA ?? '', 'npm'), process.env.PATH].join(path.delimiter), GCLOUD_PROJECT: projectId };
+const identity = spawnSync('powershell.exe', ['-NoProfile', '-Command', `(Get-CimInstance Win32_Process -Filter 'ProcessId=${process.pid}').CreationDate.ToUniversalTime().ToString('o')`], { encoding: 'utf8', windowsHide: true });
+if (identity.status !== 0 || !identity.stdout.trim()) throw new Error('Não foi possível identificar o processo iniciador.');
+await writeFile(marker, JSON.stringify({ pid: process.pid, projectId, script: fileURLToPath(import.meta.url), creationTime: identity.stdout.trim() }, null, 2), { flag: 'wx' });
+const env = { ...process.env, PATH: [nodeRoot, path.join(process.env.APPDATA ?? '', 'npm'), process.env.PATH].join(path.delimiter), GCLOUD_PROJECT: projectId };
 for (const key of ['GOOGLE_APPLICATION_CREDENTIALS', 'FIREBASE_CONFIG', 'FIREBASE_WEBAPP_CONFIG', 'FIREBASE_AUTH_EMULATOR_HOST', 'FIRESTORE_EMULATOR_HOST']) delete env[key];
 
 let child;
@@ -84,7 +98,7 @@ try {
     timer = setTimeout(async () => {
       if (syncRunning) { syncPending = true; return; }
       syncRunning = true;
-      try { await mirrorDirectory(sourcePublic, emulatorPublic); console.log('Hosting local atualizado a partir de public/.'); }
+      try { await syncHosting(); console.log('Hosting local atualizado a partir de public/.'); }
       catch (error) { console.error('Falha ao espelhar public/ no Hosting local: ' + error.message); }
       finally {
         syncRunning = false;

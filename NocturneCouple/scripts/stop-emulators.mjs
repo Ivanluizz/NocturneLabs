@@ -13,11 +13,11 @@ catch (error) {
 }
 
 const expectedScript = path.join(projectRoot, 'scripts', 'start-emulators.mjs');
-if (state.projectId !== 'demo-nocturnecouple' || path.resolve(state.script) !== expectedScript || !Number.isInteger(state.pid) || state.pid < 1) {
+if (state.projectId !== 'demo-nocturnecouple' || path.resolve(state.script) !== expectedScript || !Number.isInteger(state.pid) || state.pid < 1 || typeof state.creationTime !== 'string' || !/^\d{4}-\d\d-\d\dT[0-9:.]+Z$/.test(state.creationTime)) {
   throw new Error('O marcador não corresponde ao iniciador NocturneCouple; nada foi encerrado.');
 }
 
-const query = "$p=Get-CimInstance Win32_Process -Filter 'ProcessId=" + state.pid + "' -ErrorAction SilentlyContinue; if (-not $p) { [Console]::Write('MISSING') } elseif ($p.Name -eq 'node.exe' -and $p.CommandLine.Contains('NocturneCouple') -and $p.CommandLine.Contains('start-emulators.mjs')) { [Console]::Write('MATCH') } else { [Console]::Write('MISMATCH') }";
+const query = "$p=Get-CimInstance Win32_Process -Filter 'ProcessId=" + state.pid + "' -ErrorAction SilentlyContinue; if (-not $p) { [Console]::Write('MISSING') } elseif ($p.Name -eq 'node.exe' -and $p.CommandLine.Contains('start-emulators.mjs') -and $p.CreationDate.ToUniversalTime().ToString('o') -eq '" + state.creationTime + "') { [Console]::Write('MATCH') } else { [Console]::Write('MISMATCH') }";
 const powershell = spawnSync('powershell.exe', ['-NoProfile', '-Command', query], { encoding: 'utf8', windowsHide: true });
 if (powershell.error || powershell.status !== 0) throw new Error('Não foi possível validar a identidade do processo iniciador.');
 if (powershell.stdout.trim() === 'MISSING') {

@@ -5,6 +5,7 @@
 **/.nuget/NuGet.Config
 **/nuget.config.local
 **/firebase-config.local.js
+**/nocturne-dev.local.json
 **/firestore.rules.local
 **/.env
 **/.env.*

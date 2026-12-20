@@ -95,22 +95,33 @@ async function commit(token, writes) {
 let cleanupNeeded = true;
 try {
 const created = await commit(first.idToken, [{
-  update: { name: documentName, fields: { date: string(new Date().toISOString().slice(0, 10)), name: string('Pagamento sintético CRUD'), amount: integer(1234), payer: string('ivan'), rev: integer(1), createdBy: string(first.localId), updatedBy: string(first.localId) } },
+  update: { name: documentName, fields: { date: string(new Date().toISOString().slice(0, 10)), name: string('Pagamento sintético CRUD'), amount: integer(1234), payer: string('ivan'), ivanShare: integer(370), rev: integer(1), createdBy: string(first.localId), updatedBy: string(first.localId) } },
   currentDocument: { exists: false },
   updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }]
 }]);
 if (!created.ok) throw new Error('Criação fictícia negada pelas regras do Firestore Emulator; HTTP ' + created.status + '.');
 const shared = await fetch('http://127.0.0.1:8080/v1/' + documentName, { headers: { Authorization: 'Bearer ' + second.idToken } });
-if (!shared.ok || (await shared.json()).fields.amount.integerValue !== '1234') throw new Error('A segunda sessão não recebeu o pagamento sintético.');
+if (!shared.ok) throw new Error('A segunda sessão não recebeu o pagamento sintético.');
+const sharedFields = (await shared.json()).fields;
+if (sharedFields.amount.integerValue !== '1234' || sharedFields.ivanShare.integerValue !== '370') throw new Error('A divisão personalizada não foi sincronizada.');
 
 const updated = await commit(first.idToken, [{
-  update: { name: documentName, fields: { amount: integer(2345), rev: integer(2), updatedBy: string(first.localId) } },
-  updateMask: { fieldPaths: ['amount', 'rev', 'updatedBy'] },
+  update: { name: documentName, fields: { amount: integer(2345), ivanShare: integer(1645), rev: integer(2), updatedBy: string(first.localId) } },
+  updateMask: { fieldPaths: ['amount', 'ivanShare', 'rev', 'updatedBy'] },
   updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }]
 }]);
 if (!updated.ok) throw new Error('Edição fictícia negada pelas regras do Firestore Emulator; HTTP ' + updated.status + '.');
 const edited = await fetch('http://127.0.0.1:8080/v1/' + documentName, { headers: { Authorization: 'Bearer ' + second.idToken } });
-if (!edited.ok || (await edited.json()).fields.amount.integerValue !== '2345') throw new Error('A edição não foi sincronizada entre as contas fictícias.');
+if (!edited.ok) throw new Error('A edição não foi sincronizada entre as contas fictícias.');
+const editedFields = (await edited.json()).fields;
+if (editedFields.amount.integerValue !== '2345' || editedFields.ivanShare.integerValue !== '1645') throw new Error('A divisão editada não foi sincronizada.');
+
+const invalidShare = await commit(first.idToken, [{
+  update: { name: documentName, fields: { ivanShare: integer(2346), rev: integer(3), updatedBy: string(first.localId) } },
+  updateMask: { fieldPaths: ['ivanShare', 'rev', 'updatedBy'] },
+  updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }]
+}]);
+if (invalidShare.status !== 403) throw new Error('A regra deveria rejeitar uma parte maior que o total.');
 
 const visitorWrite = await commit(visitor.idToken, [{
   update: { name: documentName + '-denied', fields: { date: string(new Date().toISOString().slice(0, 10)), name: string('Não autorizado'), amount: integer(1), payer: string('ivan'), rev: integer(1), createdBy: string(visitor.localId), updatedBy: string(visitor.localId) } },

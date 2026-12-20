@@ -49,7 +49,7 @@ O tempo total máximo incluindo delay é 450 ms. Em inicialização sem animaç�
 - Movimento Y = baseY + sin(tempo × 0,85 + phase) × 7 DIP.
 - Ao X ultrapassar largura + spriteWidth, ele reaparece em −spriteWidth.
 - Asa troca de forma pela paridade de floor((tempo + phase) × 2,1). Isso representa 2,1 alternâncias de frame por segundo, aproximadamente 1,05 ciclos aberto-fechado por segundo.
-- Ambas as matrizes têm 6 linhas; cada célula marcada # vira um quadrado de 3×3 DIP. A largura final é max(largura máxima textual × 3, 48), que neste padrão vale 66 DIP; altura 18 DIP.
+- Ambas as matrizes têm 12 linhas e 28 colunas; cada célula marcada # vira um quadrado de 2×2 DIP. O sprite mede 56 × 24 DIP.
 
 ## Fumaça pixelada
 

@@ -31,7 +31,7 @@ O gato da marca mantém suas cores literais em ambos os temas; as cores dos cont
 
 O mascote é um gato pixel art com asas, chapéu inclinado e acentos lavanda e vinho. O logo usa grade 32×32 e permanece estático entre temas. O ICO usa uma imagem PNG 32×32 com transparência e sem antialiasing. Não há fontes, imagens nem ícones de terceiros incorporados pelo Design System.
 
-Morcegos decorativos usam duas matrizes de seis linhas, células de 3 DIP e baixa opacidade. A fumaça usa pequenos retângulos coloridos e aparece em cliques na janela. A navegação desliza 26 DIP em 230 ms e desaparece/aparece em 190 ms. O toggle lua/sol anima órbita e glifos em cerca de 430 ms. Consulte `MOTION_SYSTEM.md` para valores e limites observados.
+Morcegos decorativos usam duas matrizes de 28 × 12 células, com pixels de 2 DIP e baixa opacidade. A fumaça usa pequenos retângulos coloridos e aparece em cliques na janela. A navegação desliza 26 DIP em 230 ms e desaparece/aparece em 190 ms. O toggle lua/sol anima órbita e glifos em cerca de 430 ms. Consulte `MOTION_SYSTEM.md` para valores e limites observados.
 
 O código atual não implementa preferência de movimento reduzido nem um estilo próprio de foco de teclado para todos os botões; essas ausências estão registradas em `ACCESSIBILITY.md`. Aplicações novas podem melhorar acessibilidade sem mudar os tokens visuais existentes.
 

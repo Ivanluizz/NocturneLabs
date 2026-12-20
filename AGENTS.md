@@ -18,7 +18,7 @@
 ## Segurança e dados
 
 - Não use dados de produção em desenvolvimento, testes, demonstrações ou capturas de tela.
-- Para o NocturneCouple, preserve o esquema Firestore, os valores em centavos, a divisão 50/50 e os identificadores internos atuais.
+- Para o NocturneCouple, preserve os registros antigos, os valores em centavos e os identificadores internos; a divisão padrão é 50/50 e cada pagamento pode ter uma divisão diferente.
 - Nunca inclua credenciais, tokens, UIDs reais, arquivos `.local`, backups, dados financeiros, preferências pessoais ou caminhos desta máquina em arquivos rastreados.
 - Não altere regras, dados ou configuração de produção durante testes locais. O Emulator Suite deve usar exclusivamente `demo-nocturnecouple`.
 - Não copie configurações particulares para `public/` de produção, documentação, tarefas versionadas ou pacotes de distribuição.

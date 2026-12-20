@@ -1,6 +1,18 @@
 # NocturneCouple 3.0 — edição pública
 
-Aplicativo web para registrar despesas compartilhadas por duas pessoas, dividir o saldo mensal em 50/50 e sincronizar pagamentos em tempo real. Valores são armazenados como centavos inteiros. Os códigos internos de pagador e o esquema do Firestore permanecem compatíveis com a edição pública existente.
+Aplicativo web para registrar despesas compartilhadas por duas pessoas, dividir cada despesa entre duas pessoas e sincronizar pagamentos em tempo real. Valores são armazenados como centavos inteiros. Os códigos internos de pagador e o esquema do Firestore permanecem compatíveis com a edição pública existente.
+
+## Divisão de despesas
+
+Informe o valor total, quem pagou e a parte de cada pessoa. O preenchimento inicial divide o total igualmente; altere uma das partes para ajustar a outra. As duas partes devem somar o total. Digite os algarismos dos valores para preencher a máscara em reais: por exemplo, ``4000`` resulta em ``R$ 40,00``. Os valores são armazenados em centavos.
+
+Registros antigos continuam com divisão 50/50, incluindo o arredondamento mensal anterior. Backups novos usam a versão 3 para preservar a divisão; backups da versão 2 continuam aceitos. Clientes antigos não reconhecem a divisão personalizada e não devem ser usados para editar esses registros.
+
+A nova divisão está disponível apenas para desenvolvimento local até que regras compatíveis sejam avaliadas e autorizadas para produção. Nenhuma regra de produção foi alterada.
+
+## Identidade visual
+
+A interface adapta a paleta, o mascote, os morcegos pixelados, a fumaça nos cliques e as transições do design system NocturneMacro. O tema acompanha a preferência clara ou escura do navegador; o botão permite alternar durante a sessão. As confirmações usam modal com névoa pixelada ao abrir e fechar. As animações decorativas respeitam a preferência de movimento reduzido do sistema.
 
 ## Ambiente local isolado
 
@@ -14,6 +26,8 @@ No VS Code:
 4. Acesse `http://127.0.0.1:5000`. O painel dos emuladores fica em `http://127.0.0.1:4000`.
 5. Execute **NocturneCouple: Executar testes** para verificar Authentication, leitura autorizada, visitante negado e acesso anônimo negado.
 6. Use **NocturneCouple: Parar ambiente local** para encerrar somente a árvore de processos iniciada por esta tarefa.
+
+Para habilitar a entrada automática somente neste computador, crie o arquivo ignorado `public/nocturne-dev.local.json` com `{"autoLogin": true}`. A aplicação entrará com a primeira conta fictícia apenas ao usar os emuladores em localhost. Em outros ambientes, o login permanece obrigatório. O arquivo é excluído do Hosting de produção e não contém credenciais.
 
 Credenciais fictícias, válidas apenas no Auth Emulator:
 
@@ -38,9 +52,7 @@ Esses dois arquivos são locais e ignorados pelo Git. Nunca coloque credenciais 
 
 ## Publicação manual
 
-Use **NocturneCouple: Publicar no Firebase** somente quando desejar publicar a aplicação. A tarefa verifica a sessão da Firebase CLI e o projeto indicado na configuração privada, apresenta os arquivos de Hosting e exige confirmação digitada do destino e da publicação. Ela publica somente Hosting; nunca envia regras do Firestore. Não há deploy durante inicialização, testes, commit ou push.
-
-Antes de publicar, revise a configuração local, o diff e o conteúdo de `public/`. O arquivo Firebase web config é enviado ao Hosting para que a aplicação cliente funcione; não contém credencial administrativa. As regras existentes e os dados do Firestore não são alterados por essa tarefa.
+A publicação está bloqueada: a aplicação de produção depende de configuração particular que não deve ser enviada ao Hosting. É necessário definir uma solução antes de liberar o deploy.
 
 ## Estrutura e testes
 
