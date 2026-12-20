@@ -1,10 +1,28 @@
 # NocturneLabs
 
-Laboratório de softwares independentes, automação, produtividade e utilitários com identidade visual Nocturne.
+NocturneLabs reúne softwares independentes de produtividade e automação sob uma identidade visual noturna. Cada projeto preserva sua própria arquitetura, dependências, testes e instruções de distribuição.
 
-## Projetos
+## Filosofia e identidade
 
-- [NocturneCouple](NocturneCouple/) — controle de despesas compartilhadas e cálculo mensal 50/50, com sincronização Firebase.
-- NocturneMacroRecorder — previsto para inclusão após revisão do código-fonte.
+Priorizamos ferramentas simples, úteis, seguras e fáceis de manter. A assinatura visual Nocturne usa superfícies compactas, tipografia monoespaçada, roxos e ameixa no tema escuro, grafite no tema claro e pixel art pontual do gato alado de chapéu. Consulte o [guia da identidade visual](docs/IDENTIDADE-VISUAL.md) e a [especificação completa](NocturneMacro/design-system/); projetos web e desktop podem usá-las sem depender desse código em tempo de execução.
 
-Cada projeto tem suas próprias instruções de instalação. Configurações de produção e dados pessoais não fazem parte deste repositório. Para disponibilizar binários ou pacotes de instalação, use GitHub Releases, depois de revisar seu conteúdo.
+## Softwares
+
+| Projeto | Descrição | Tecnologias | Documentação |
+| --- | --- | --- | --- |
+| NocturneCouple 3.0 | Despesas compartilhadas com divisão mensal 50/50 e sincronização em tempo real. | JavaScript modular, Firebase Authentication, Cloud Firestore e Firebase Hosting; SDK Web carregado por CDN. | [README do NocturneCouple](NocturneCouple/README.md) |
+| NocturneMacro 1.0.0 | Aplicativo desktop para automação local e gravação/reprodução de ações do mouse no Windows. | C#, WPF e .NET 10; testes xUnit. | [README do NocturneMacro](NocturneMacro/README.md) |
+
+## Começar
+
+Instale as ferramentas exigidas pelo software que deseja executar e abra a pasta raiz no VS Code. O guia [Desenvolvimento](docs/DESENVOLVIMENTO.md) cobre instalação, tarefas, testes, contribuição, novos projetos e pacotes de Release.
+
+No VS Code, use **Terminal > Executar Tarefa** para iniciar os emuladores locais do NocturneCouple, compilar e testar o NocturneMacro ou executar as verificações gerais. Os emuladores do Couple usam somente o projeto fictício `demo-nocturnecouple`; produção exige configuração local própria.
+
+## Contribuição e distribuição
+
+Revise o README e as instruções do projeto antes de alterar ou distribuir um software. Mantenha testes, configurações privadas e artefatos locais fora do Git. Releases independentes podem usar tags no formato `nocturnecouple-vX.Y.Z` e `nocturnemacro-vX.Y.Z`; nenhuma tag ou Release é criada automaticamente. O pacote do Macro inclui os avisos do runtime .NET; a licença de distribuição dos projetos ainda precisa ser definida. Consulte a [página de Releases](https://github.com/Ivanluizz/NocturneLabs/releases) quando houver pacotes publicados.
+
+## Licenciamento
+
+O repositório e os projetos recebidos não continham um arquivo de licença. Nenhuma licença geral foi presumida ou adicionada. A pessoa proprietária deve definir os termos antes de autorizar reutilização ou redistribuição; dependências de desenvolvimento mantêm suas próprias licenças.

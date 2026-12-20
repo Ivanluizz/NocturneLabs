@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "NocturneMacro: Depurar aplicativo",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "NocturneMacro: Compilar",
+      "program": "${workspaceFolder}\\NocturneMacro\\src\\NocturneMacro.App\\bin\\Debug\\net10.0-windows\\NocturneMacro.App.exe",
+      "cwd": "${workspaceFolder}\\NocturneMacro",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}

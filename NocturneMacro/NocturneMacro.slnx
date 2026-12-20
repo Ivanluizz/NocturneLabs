@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NocturneMacro.App/NocturneMacro.App.csproj" />
+    <Project Path="src/NocturneMacro.Core/NocturneMacro.Core.csproj" />
+    <Project Path="src/NocturneMacro.Infrastructure/NocturneMacro.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NocturneMacro.Tests/NocturneMacro.Tests.csproj" />
+  </Folder>
+</Solution>

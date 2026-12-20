@@ -1,0 +1,2046 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "metadata": {
+    "name": "Nocturne Design System",
+    "version": "1.0.0",
+    "sourceApplication": "Nocturne Macro",
+    "extractionDate": "2026-10-24",
+    "language": "pt-BR",
+    "evidenceLabels": [
+      "EXTRACTED",
+      "DERIVED",
+      "PROPOSED"
+    ],
+    "description": "Especificação portátil da identidade visual extraída do código-fonte WPF."
+  },
+  "colors": {
+    "primitives": {
+      "dark": {
+        "background": {
+          "value": "#111019",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "input": {
+          "value": "#15121C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "tab": {
+          "value": "#17131E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "header": {
+          "value": "#18131F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "panel": {
+          "value": "#1D1727",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "control": {
+          "value": "#211A2C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "tabSelected": {
+          "value": "#241B2E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "track": {
+          "value": "#30233C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "button": {
+          "value": "#31223E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "selected": {
+          "value": "#382547",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "hover": {
+          "value": "#49305C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "border": {
+          "value": "#49354F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "danger": {
+          "value": "#592D3D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "buttonBorder": {
+          "value": "#644878",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "buttonPressed": {
+          "value": "#6B3D82",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "statusIdle": {
+          "value": "#6F6676",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "primary": {
+          "value": "#70478A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "muted": {
+          "value": "#806D8D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "wine": {
+          "value": "#8E3B53",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "footer": {
+          "value": "#8F7A9A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "purple": {
+          "value": "#A878D2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "secondary": {
+          "value": "#A996B5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "label": {
+          "value": "#C8B4D2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "highlight": {
+          "value": "#DCA3F5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "text": {
+          "value": "#F0DDF8",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "selectedText": {
+          "value": "#FFFFFF",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "primaryText": {
+          "value": "#F0DDF8",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "dangerText": {
+          "value": "#F0DDF8",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "toggleTrack": {
+          "value": "#211A2C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "toggleOrb": {
+          "value": "#31223E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "toggleCutout": {
+          "value": "#31223E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "sun": {
+          "value": "#F0C776",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "bat": {
+          "value": "#70478A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "smoke1": {
+          "value": "#70478A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "smoke2": {
+          "value": "#A878D2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "smoke3": {
+          "value": "#806D8D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "smoke4": {
+          "value": "#DCA3F5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "statusRecording": {
+          "value": "#DC465B",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "statusPlaying": {
+          "value": "#A878D2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "statusPaused": {
+          "value": "#DCA3F5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        },
+        "statusClicking": {
+          "value": "#8E3B53",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+        }
+      },
+      "light": {
+        "background": {
+          "value": "#D5D5D9",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "input": {
+          "value": "#F3F3F5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "tab": {
+          "value": "#C9C9CE",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "header": {
+          "value": "#D0D0D4",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "panel": {
+          "value": "#E7E7EA",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "control": {
+          "value": "#DCDCE0",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "tabSelected": {
+          "value": "#F0F0F2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "track": {
+          "value": "#B9B9BF",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "button": {
+          "value": "#D8D8DC",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "selected": {
+          "value": "#C3C3C9",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "hover": {
+          "value": "#C9C9CF",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "border": {
+          "value": "#626269",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "danger": {
+          "value": "#49494F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "buttonBorder": {
+          "value": "#66666D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "buttonPressed": {
+          "value": "#AFAFB6",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "statusIdle": {
+          "value": "#66666D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "primary": {
+          "value": "#34343A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "muted": {
+          "value": "#626269",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "wine": {
+          "value": "#45454B",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "footer": {
+          "value": "#55555C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "purple": {
+          "value": "#39393F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "secondary": {
+          "value": "#5C5C63",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "label": {
+          "value": "#424248",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "highlight": {
+          "value": "#29292F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "text": {
+          "value": "#202025",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "selectedText": {
+          "value": "#202025",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "primaryText": {
+          "value": "#F5F5F6",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "dangerText": {
+          "value": "#F5F5F6",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "toggleTrack": {
+          "value": "#AFAFB5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "toggleOrb": {
+          "value": "#F1F1F3",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "toggleCutout": {
+          "value": "#F1F1F3",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "sun": {
+          "value": "#39393F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "bat": {
+          "value": "#4A4A50",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "smoke1": {
+          "value": "#4A4A50",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "smoke2": {
+          "value": "#29292F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "smoke3": {
+          "value": "#76767D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "smoke4": {
+          "value": "#3D3D43",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "statusRecording": {
+          "value": "#55555C",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "statusPlaying": {
+          "value": "#3F3F45",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "statusPaused": {
+          "value": "#68686F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        },
+        "statusClicking": {
+          "value": "#48484E",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+        }
+      },
+      "brand": {
+        "logoBorder": {
+          "value": "#49354F",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo; scripts/generate-icon.ps1::$deepPurple"
+        },
+        "logoPurple": {
+          "value": "#70478A",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo"
+        },
+        "logoBlack": {
+          "value": "#08070D",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo; scripts/generate-icon.ps1::$catBlack"
+        },
+        "logoEyeHighlight": {
+          "value": "#DCA3F5",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo; scripts/generate-icon.ps1::$light"
+        },
+        "logoWineNose": {
+          "value": "#8E3B53",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo; scripts/generate-icon.ps1::$wine"
+        },
+        "logoHatHighlight": {
+          "value": "#A878D2",
+          "type": "color",
+          "classification": "EXTRACTED",
+          "source": "src/NocturneMacro.App/MainWindow.xaml::pixel-logo; scripts/generate-icon.ps1::$purple"
+        }
+      }
+    },
+    "themes": {
+      "dark": {
+        "mode": "Escuro gótico violeta",
+        "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors",
+        "tokens": {
+          "Theme.Background": {
+            "$value": "{colors.primitives.dark.background}",
+            "$type": "color",
+            "semantic": "Fundo principal da janela e área de conteúdo",
+            "components": [
+              "Window"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Input": {
+            "$value": "{colors.primitives.dark.input}",
+            "$type": "color",
+            "semantic": "Fundo de campos de texto e listas",
+            "components": [
+              "TextBox",
+              "ListBox",
+              "InputPromptWindow"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Tab": {
+            "$value": "{colors.primitives.dark.tab}",
+            "$type": "color",
+            "semantic": "Fundo de abas e trilho de rolagem",
+            "components": [
+              "TabItem",
+              "ScrollBar"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Header": {
+            "$value": "{colors.primitives.dark.header}",
+            "$type": "color",
+            "semantic": "Cabeçalho superior e rodapé",
+            "components": [
+              "Header",
+              "Footer"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Panel": {
+            "$value": "{colors.primitives.dark.panel}",
+            "$type": "color",
+            "semantic": "Superfície dos cartões e diálogo de perfil",
+            "components": [
+              "Card",
+              "InputPromptWindow"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Control": {
+            "$value": "{colors.primitives.dark.control}",
+            "$type": "color",
+            "semantic": "Campos de seleção e menus suspensos",
+            "components": [
+              "ComboBox",
+              "ComboBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.TabSelected": {
+            "$value": "{colors.primitives.dark.tabSelected}",
+            "$type": "color",
+            "semantic": "Fundo da aba selecionada",
+            "components": [
+              "TabItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Track": {
+            "$value": "{colors.primitives.dark.track}",
+            "$type": "color",
+            "semantic": "Trilho inativo de slider",
+            "components": [
+              "Slider"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Button": {
+            "$value": "{colors.primitives.dark.button}",
+            "$type": "color",
+            "semantic": "Botão secundário em repouso",
+            "components": [
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Selected": {
+            "$value": "{colors.primitives.dark.selected}",
+            "$type": "color",
+            "semantic": "Opção selecionada em ComboBox",
+            "components": [
+              "ComboBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Hover": {
+            "$value": "{colors.primitives.dark.hover}",
+            "$type": "color",
+            "semantic": "Realce de hover em botões e itens",
+            "components": [
+              "Button",
+              "ComboBoxItem",
+              "ListBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Border": {
+            "$value": "{colors.primitives.dark.border}",
+            "$type": "color",
+            "semantic": "Bordas de cartões, campos, abas e trilho de rolagem",
+            "components": [
+              "Card",
+              "TextBox",
+              "ComboBox",
+              "TabItem",
+              "ScrollBar"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Danger": {
+            "$value": "{colors.primitives.dark.danger}",
+            "$type": "color",
+            "semantic": "Fundo de ação de parada/perigo",
+            "components": [
+              "DangerButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.ButtonBorder": {
+            "$value": "{colors.primitives.dark.buttonBorder}",
+            "$type": "color",
+            "semantic": "Borda de botão e órbita do toggle",
+            "components": [
+              "Button",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.ButtonPressed": {
+            "$value": "{colors.primitives.dark.buttonPressed}",
+            "$type": "color",
+            "semantic": "Fundo do botão pressionado",
+            "components": [
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.StatusIdle": {
+            "$value": "{colors.primitives.dark.statusIdle}",
+            "$type": "color",
+            "semantic": "Indicador de estado ocioso",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Primary": {
+            "$value": "{colors.primitives.dark.primary}",
+            "$type": "color",
+            "semantic": "Ação primária, seleção de texto e contorno de popup",
+            "components": [
+              "PrimaryButton",
+              "TextBox",
+              "ComboBox"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Muted": {
+            "$value": "{colors.primitives.dark.muted}",
+            "$type": "color",
+            "semantic": "Metadados de cabeçalho e textos auxiliares discretos",
+            "components": [
+              "Header",
+              "TextBlock"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Wine": {
+            "$value": "{colors.primitives.dark.wine}",
+            "$type": "color",
+            "semantic": "Acento de parada e cor de semântica vinho",
+            "components": [
+              "DangerButton",
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Footer": {
+            "$value": "{colors.primitives.dark.footer}",
+            "$type": "color",
+            "semantic": "Texto de atalhos e versão no rodapé",
+            "components": [
+              "Footer"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Purple": {
+            "$value": "{colors.primitives.dark.purple}",
+            "$type": "color",
+            "semantic": "Acento cromático escuro; destaque de marca e interação",
+            "components": [
+              "Header",
+              "TabItem",
+              "Button",
+              "Slider",
+              "ScrollBar",
+              "Effects"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Secondary": {
+            "$value": "{colors.primitives.dark.secondary}",
+            "$type": "color",
+            "semantic": "Texto de apoio e rótulos secundários",
+            "components": [
+              "TextBlock",
+              "HeaderState"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Label": {
+            "$value": "{colors.primitives.dark.label}",
+            "$type": "color",
+            "semantic": "Rótulo de campo",
+            "components": [
+              "Label"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Highlight": {
+            "$value": "{colors.primitives.dark.highlight}",
+            "$type": "color",
+            "semantic": "Títulos de seção, foco, destaques e glifos",
+            "components": [
+              "SectionTitle",
+              "TextBox",
+              "ComboBox",
+              "Slider",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Text": {
+            "$value": "{colors.primitives.dark.text}",
+            "$type": "color",
+            "semantic": "Texto principal e valores de entrada",
+            "components": [
+              "TextBlock",
+              "TextBox",
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.SelectedText": {
+            "$value": "{colors.primitives.dark.selectedText}",
+            "$type": "color",
+            "semantic": "Texto em item de ComboBox realçado e pixel de estrela do glifo",
+            "components": [
+              "ComboBoxItem",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.PrimaryText": {
+            "$value": "{colors.primitives.dark.primaryText}",
+            "$type": "color",
+            "semantic": "Texto do botão primário",
+            "components": [
+              "PrimaryButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.DangerText": {
+            "$value": "{colors.primitives.dark.dangerText}",
+            "$type": "color",
+            "semantic": "Texto do botão de parada",
+            "components": [
+              "DangerButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.ToggleTrack": {
+            "$value": "{colors.primitives.dark.toggleTrack}",
+            "$type": "color",
+            "semantic": "Trilho do controle de tema",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.ToggleOrb": {
+            "$value": "{colors.primitives.dark.toggleOrb}",
+            "$type": "color",
+            "semantic": "Disco móvel do controle de tema",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.ToggleCutout": {
+            "$value": "{colors.primitives.dark.toggleCutout}",
+            "$type": "color",
+            "semantic": "Máscara de recorte da lua sobre o disco",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Sun": {
+            "$value": "{colors.primitives.dark.sun}",
+            "$type": "color",
+            "semantic": "Sol pixelado",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Bat": {
+            "$value": "{colors.primitives.dark.bat}",
+            "$type": "color",
+            "semantic": "Cor dos pixels dos morcegos ambientais",
+            "components": [
+              "AmbientBat"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Smoke1": {
+            "$value": "{colors.primitives.dark.smoke1}",
+            "$type": "color",
+            "semantic": "Primeira cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Smoke2": {
+            "$value": "{colors.primitives.dark.smoke2}",
+            "$type": "color",
+            "semantic": "Segunda cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Smoke3": {
+            "$value": "{colors.primitives.dark.smoke3}",
+            "$type": "color",
+            "semantic": "Terceira cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.Smoke4": {
+            "$value": "{colors.primitives.dark.smoke4}",
+            "$type": "color",
+            "semantic": "Quarta cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.StatusRecording": {
+            "$value": "{colors.primitives.dark.statusRecording}",
+            "$type": "color",
+            "semantic": "Indicador operacional em gravação",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.StatusPlaying": {
+            "$value": "{colors.primitives.dark.statusPlaying}",
+            "$type": "color",
+            "semantic": "Indicador operacional em reprodução",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.StatusPaused": {
+            "$value": "{colors.primitives.dark.statusPaused}",
+            "$type": "color",
+            "semantic": "Indicador operacional pausado",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          },
+          "Theme.StatusClicking": {
+            "$value": "{colors.primitives.dark.statusClicking}",
+            "$type": "color",
+            "semantic": "Indicador operacional clicando",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::DarkThemeColors"
+          }
+        }
+      },
+      "light": {
+        "mode": "Claro cinza monocromático",
+        "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors",
+        "tokens": {
+          "Theme.Background": {
+            "$value": "{colors.primitives.light.background}",
+            "$type": "color",
+            "semantic": "Fundo principal da janela e área de conteúdo",
+            "components": [
+              "Window"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Input": {
+            "$value": "{colors.primitives.light.input}",
+            "$type": "color",
+            "semantic": "Fundo de campos de texto e listas",
+            "components": [
+              "TextBox",
+              "ListBox",
+              "InputPromptWindow"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Tab": {
+            "$value": "{colors.primitives.light.tab}",
+            "$type": "color",
+            "semantic": "Fundo de abas e trilho de rolagem",
+            "components": [
+              "TabItem",
+              "ScrollBar"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Header": {
+            "$value": "{colors.primitives.light.header}",
+            "$type": "color",
+            "semantic": "Cabeçalho superior e rodapé",
+            "components": [
+              "Header",
+              "Footer"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Panel": {
+            "$value": "{colors.primitives.light.panel}",
+            "$type": "color",
+            "semantic": "Superfície dos cartões e diálogo de perfil",
+            "components": [
+              "Card",
+              "InputPromptWindow"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Control": {
+            "$value": "{colors.primitives.light.control}",
+            "$type": "color",
+            "semantic": "Campos de seleção e menus suspensos",
+            "components": [
+              "ComboBox",
+              "ComboBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.TabSelected": {
+            "$value": "{colors.primitives.light.tabSelected}",
+            "$type": "color",
+            "semantic": "Fundo da aba selecionada",
+            "components": [
+              "TabItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Track": {
+            "$value": "{colors.primitives.light.track}",
+            "$type": "color",
+            "semantic": "Trilho inativo de slider",
+            "components": [
+              "Slider"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Button": {
+            "$value": "{colors.primitives.light.button}",
+            "$type": "color",
+            "semantic": "Botão secundário em repouso",
+            "components": [
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Selected": {
+            "$value": "{colors.primitives.light.selected}",
+            "$type": "color",
+            "semantic": "Opção selecionada em ComboBox",
+            "components": [
+              "ComboBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Hover": {
+            "$value": "{colors.primitives.light.hover}",
+            "$type": "color",
+            "semantic": "Realce de hover em botões e itens",
+            "components": [
+              "Button",
+              "ComboBoxItem",
+              "ListBoxItem"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Border": {
+            "$value": "{colors.primitives.light.border}",
+            "$type": "color",
+            "semantic": "Bordas de cartões, campos, abas e trilho de rolagem",
+            "components": [
+              "Card",
+              "TextBox",
+              "ComboBox",
+              "TabItem",
+              "ScrollBar"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Danger": {
+            "$value": "{colors.primitives.light.danger}",
+            "$type": "color",
+            "semantic": "Fundo de ação de parada/perigo",
+            "components": [
+              "DangerButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.ButtonBorder": {
+            "$value": "{colors.primitives.light.buttonBorder}",
+            "$type": "color",
+            "semantic": "Borda de botão e órbita do toggle",
+            "components": [
+              "Button",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.ButtonPressed": {
+            "$value": "{colors.primitives.light.buttonPressed}",
+            "$type": "color",
+            "semantic": "Fundo do botão pressionado",
+            "components": [
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.StatusIdle": {
+            "$value": "{colors.primitives.light.statusIdle}",
+            "$type": "color",
+            "semantic": "Indicador de estado ocioso",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Primary": {
+            "$value": "{colors.primitives.light.primary}",
+            "$type": "color",
+            "semantic": "Ação primária, seleção de texto e contorno de popup",
+            "components": [
+              "PrimaryButton",
+              "TextBox",
+              "ComboBox"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Muted": {
+            "$value": "{colors.primitives.light.muted}",
+            "$type": "color",
+            "semantic": "Metadados de cabeçalho e textos auxiliares discretos",
+            "components": [
+              "Header",
+              "TextBlock"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Wine": {
+            "$value": "{colors.primitives.light.wine}",
+            "$type": "color",
+            "semantic": "Acento de parada e cor de semântica vinho",
+            "components": [
+              "DangerButton",
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Footer": {
+            "$value": "{colors.primitives.light.footer}",
+            "$type": "color",
+            "semantic": "Texto de atalhos e versão no rodapé",
+            "components": [
+              "Footer"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Purple": {
+            "$value": "{colors.primitives.light.purple}",
+            "$type": "color",
+            "semantic": "Acento cromático escuro; destaque de marca e interação",
+            "components": [
+              "Header",
+              "TabItem",
+              "Button",
+              "Slider",
+              "ScrollBar",
+              "Effects"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Secondary": {
+            "$value": "{colors.primitives.light.secondary}",
+            "$type": "color",
+            "semantic": "Texto de apoio e rótulos secundários",
+            "components": [
+              "TextBlock",
+              "HeaderState"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Label": {
+            "$value": "{colors.primitives.light.label}",
+            "$type": "color",
+            "semantic": "Rótulo de campo",
+            "components": [
+              "Label"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Highlight": {
+            "$value": "{colors.primitives.light.highlight}",
+            "$type": "color",
+            "semantic": "Títulos de seção, foco, destaques e glifos",
+            "components": [
+              "SectionTitle",
+              "TextBox",
+              "ComboBox",
+              "Slider",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Text": {
+            "$value": "{colors.primitives.light.text}",
+            "$type": "color",
+            "semantic": "Texto principal e valores de entrada",
+            "components": [
+              "TextBlock",
+              "TextBox",
+              "Button"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.SelectedText": {
+            "$value": "{colors.primitives.light.selectedText}",
+            "$type": "color",
+            "semantic": "Texto em item de ComboBox realçado e pixel de estrela do glifo",
+            "components": [
+              "ComboBoxItem",
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.PrimaryText": {
+            "$value": "{colors.primitives.light.primaryText}",
+            "$type": "color",
+            "semantic": "Texto do botão primário",
+            "components": [
+              "PrimaryButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.DangerText": {
+            "$value": "{colors.primitives.light.dangerText}",
+            "$type": "color",
+            "semantic": "Texto do botão de parada",
+            "components": [
+              "DangerButton"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.ToggleTrack": {
+            "$value": "{colors.primitives.light.toggleTrack}",
+            "$type": "color",
+            "semantic": "Trilho do controle de tema",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.ToggleOrb": {
+            "$value": "{colors.primitives.light.toggleOrb}",
+            "$type": "color",
+            "semantic": "Disco móvel do controle de tema",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.ToggleCutout": {
+            "$value": "{colors.primitives.light.toggleCutout}",
+            "$type": "color",
+            "semantic": "Máscara de recorte da lua sobre o disco",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Sun": {
+            "$value": "{colors.primitives.light.sun}",
+            "$type": "color",
+            "semantic": "Sol pixelado",
+            "components": [
+              "ThemeToggle"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Bat": {
+            "$value": "{colors.primitives.light.bat}",
+            "$type": "color",
+            "semantic": "Cor dos pixels dos morcegos ambientais",
+            "components": [
+              "AmbientBat"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Smoke1": {
+            "$value": "{colors.primitives.light.smoke1}",
+            "$type": "color",
+            "semantic": "Primeira cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Smoke2": {
+            "$value": "{colors.primitives.light.smoke2}",
+            "$type": "color",
+            "semantic": "Segunda cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Smoke3": {
+            "$value": "{colors.primitives.light.smoke3}",
+            "$type": "color",
+            "semantic": "Terceira cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.Smoke4": {
+            "$value": "{colors.primitives.light.smoke4}",
+            "$type": "color",
+            "semantic": "Quarta cor das partículas de fumaça",
+            "components": [
+              "Smoke"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.StatusRecording": {
+            "$value": "{colors.primitives.light.statusRecording}",
+            "$type": "color",
+            "semantic": "Indicador operacional em gravação",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.StatusPlaying": {
+            "$value": "{colors.primitives.light.statusPlaying}",
+            "$type": "color",
+            "semantic": "Indicador operacional em reprodução",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.StatusPaused": {
+            "$value": "{colors.primitives.light.statusPaused}",
+            "$type": "color",
+            "semantic": "Indicador operacional pausado",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          },
+          "Theme.StatusClicking": {
+            "$value": "{colors.primitives.light.statusClicking}",
+            "$type": "color",
+            "semantic": "Indicador operacional clicando",
+            "components": [
+              "StatusIndicator"
+            ],
+            "classification": "EXTRACTED",
+            "source": "src/NocturneMacro.App/MainWindow.xaml.cs::LightThemeColors"
+          }
+        }
+      }
+    },
+    "brandStaticLogo": {
+      "description": "Cores literais do pixel art do logo; deliberadamente invariantes entre temas.",
+      "tokens": {
+        "border": "{colors.primitives.brand.logoBorder}",
+        "bodyAndWings": "{colors.primitives.brand.logoPurple}",
+        "silhouette": "{colors.primitives.brand.logoBlack}",
+        "eyesAndBand": "{colors.primitives.brand.logoEyeHighlight}",
+        "nose": "{colors.primitives.brand.logoWineNose}",
+        "hatCrown": "{colors.primitives.brand.logoHatHighlight}"
+      },
+      "source": "src/NocturneMacro.App/MainWindow.xaml::Canvas do logo"
+    },
+    "fallbackLiterals": {
+      "classification": "EXTRACTED",
+      "note": "Só são usados se recursos do tema não estiverem disponíveis ao criar o diálogo.",
+      "values": {
+        "Theme.Panel": "#1D1727",
+        "Theme.Text": "#F0DDF8",
+        "Theme.Input": "#15121C",
+        "Theme.Border": "#49354F"
+      },
+      "source": "src/NocturneMacro.App/InputPromptWindow.cs::FindThemeBrush"
+    }
+  },
+  "typography": {
+    "classification": "EXTRACTED",
+    "family": {
+      "value": "Consolas",
+      "source": "src/NocturneMacro.App/MainWindow.xaml::Window.FontFamily"
+    },
+    "fallback": {
+      "value": [
+        "Cascadia Mono",
+        "Consolas",
+        "Courier New",
+        "monospace"
+      ],
+      "classification": "PROPOSED",
+      "reason": "Alternativas caso Consolas não esteja disponível fora do Windows."
+    },
+    "sizesDip": {
+      "windowHeading": 21,
+      "sectionTitle": 15,
+      "headerBrand": 15,
+      "intervalValue": 22,
+      "comboArrow": 15,
+      "minimizeGlyph": 17,
+      "closeGlyph": 19,
+      "headerMeta": 10,
+      "footer": 10,
+      "helperText": 11,
+      "defaultUnspecified": "WPF inherited/default; not explicitly set"
+    },
+    "weights": {
+      "bold": "Bold",
+      "semiBold": "SemiBold",
+      "source": "MainWindow.xaml implicit/component styles"
+    },
+    "conventions": {
+      "uppercase": [
+        "screenHeading",
+        "sectionTitle",
+        "headerState",
+        "footerShortcuts"
+      ],
+      "bodyWrapping": "Wrap",
+      "defaultVerticalAlignment": "Center",
+      "source": "MainWindow.xaml::TextBlock implicit style"
+    }
+  },
+  "spacing": {
+    "classification": "EXTRACTED",
+    "units": "WPF device-independent units (DIP), unless a source comment says otherwise.",
+    "extracted": {
+      "windowContentPadding": [
+        14,
+        8
+      ],
+      "scrollContentPadding": [
+        0,
+        14,
+        8,
+        8
+      ],
+      "cardPadding": 18,
+      "cardBottomMargin": 14,
+      "tabItemPadding": [
+        18,
+        10
+      ],
+      "textBoxPadding": [
+        8,
+        6
+      ],
+      "comboBoxPadding": [
+        7,
+        5
+      ],
+      "comboBoxItemPadding": [
+        8,
+        7
+      ],
+      "buttonPadding": [
+        14,
+        9
+      ],
+      "primaryButtonPadding": [
+        18,
+        10
+      ],
+      "sectionTitleBottomMargin": 14,
+      "labelBottomMargin": 5,
+      "checkBoxMargin": [
+        0,
+        4
+      ],
+      "headerIconMargin": [
+        9,
+        0,
+        3,
+        0
+      ],
+      "footerHorizontalMargin": 16,
+      "cardColumnGap": 14,
+      "headerStatusRightMargin": 9,
+      "source": "src/NocturneMacro.App/MainWindow.xaml"
+    },
+    "proposed": {}
+  },
+  "borders": {
+    "classification": "EXTRACTED",
+    "widthDip": {
+      "standard": 1,
+      "source": "MainWindow.xaml styles"
+    },
+    "windowResizeBorderDip": 6,
+    "tabUnderline": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "thumbMargin": 2,
+    "sliderThumbBorder": 2
+  },
+  "radii": {
+    "classification": "EXTRACTED",
+    "card": 4,
+    "button": 3,
+    "scrollThumb": 3,
+    "themeToggleTrack": 14,
+    "window": 0,
+    "source": "src/NocturneMacro.App/MainWindow.xaml"
+  },
+  "sizing": {
+    "classification": "EXTRACTED",
+    "window": {
+      "width": 1000,
+      "height": 850,
+      "minWidth": 760,
+      "minHeight": 680
+    },
+    "headerHeight": 48,
+    "footerHeight": 36,
+    "headerColumns": [
+      48,
+      "*",
+      "Auto",
+      58,
+      40,
+      40
+    ],
+    "headerLogo": {
+      "viewboxWidth": 36,
+      "viewboxHeight": 36,
+      "canvasWidth": 32,
+      "canvasHeight": 32
+    },
+    "themeToggle": {
+      "buttonWidth": 54,
+      "buttonHeight": 34,
+      "trackWidth": 54,
+      "trackHeight": 28,
+      "orbWidth": 22,
+      "orbHeight": 22,
+      "orbOffsetX": 3,
+      "orbOffsetY": 3,
+      "travelX": 26
+    },
+    "controls": {
+      "comboMinHeight": 34,
+      "comboMaxDropDownHeight": 280,
+      "scrollBarWidth": 11,
+      "scrollBarHeight": 11,
+      "sliderMinHeight": 30,
+      "sliderHeight": 30,
+      "sliderTrackHeight": 4,
+      "sliderThumbWidth": 16,
+      "sliderThumbHeight": 16,
+      "sliderThumbCenterPixel": 4,
+      "listBoxHeight": 170,
+      "statusDot": 8,
+      "inputPromptWidth": 400,
+      "inputPromptHeight": 190
+    }
+  },
+  "layout": {
+    "classification": "EXTRACTED",
+    "windowRows": [
+      48,
+      "*",
+      36
+    ],
+    "layers": [
+      {
+        "name": "ambient bats",
+        "z": 0
+      },
+      {
+        "name": "main content",
+        "z": 1
+      },
+      {
+        "name": "smoke",
+        "z": 2
+      }
+    ],
+    "autoClicker": {
+      "speedColumns": [
+        "*",
+        170
+      ],
+      "actionAndPositionColumns": [
+        "*",
+        14,
+        "*"
+      ],
+      "intervalColumns": 4
+    },
+    "recorder": {
+      "recordingColumns": [
+        "*",
+        "Auto"
+      ],
+      "recordingAndPlaybackColumns": [
+        1.1,
+        14,
+        1
+      ]
+    },
+    "source": "src/NocturneMacro.App/MainWindow.xaml::root Grid and tab layouts"
+  },
+  "components": {
+    "classification": "EXTRACTED",
+    "card": {
+      "styleKey": "Card",
+      "background": "Theme.Panel",
+      "border": "Theme.Border",
+      "borderThickness": 1,
+      "cornerRadius": 4,
+      "padding": 18,
+      "margin": "0,0,0,14"
+    },
+    "primaryButton": {
+      "styleKey": "PrimaryButton",
+      "base": "Button",
+      "background": "Theme.Primary",
+      "foreground": "Theme.PrimaryText",
+      "border": "Theme.Purple",
+      "padding": "18,10"
+    },
+    "secondaryButton": {
+      "base": "Button",
+      "background": "Theme.Button",
+      "foreground": "Theme.Text",
+      "border": "Theme.ButtonBorder",
+      "padding": "14,9",
+      "cornerRadius": 3
+    },
+    "dangerButton": {
+      "styleKey": "DangerButton",
+      "background": "Theme.Danger",
+      "foreground": "Theme.DangerText",
+      "border": "Theme.Wine"
+    },
+    "textBox": {
+      "background": "Theme.Input",
+      "foreground": "Theme.Text",
+      "border": "Theme.Border",
+      "borderThickness": 1,
+      "padding": "8,6",
+      "caret": "Theme.Highlight",
+      "selection": "Theme.Primary"
+    },
+    "comboBox": {
+      "background": "Theme.Control",
+      "minHeight": 34,
+      "maxDropDownHeight": 280,
+      "padding": "7,5",
+      "arrowWidth": 30,
+      "popupAnimation": "Fade",
+      "disabledOpacity": 0.45
+    },
+    "comboBoxItem": {
+      "background": "Theme.Control",
+      "padding": "8,7",
+      "highlight": "Theme.Hover",
+      "selected": "Theme.Selected"
+    },
+    "slider": {
+      "height": 30,
+      "trackHeight": 4,
+      "trackMargin": "8,0",
+      "thumb": "16x16",
+      "thumbBorder": 2,
+      "centerPixel": "4x4"
+    },
+    "scrollBar": {
+      "width": 11,
+      "height": 11,
+      "track": "Theme.Tab",
+      "thumb": "Theme.Border",
+      "thumbHover": "Theme.Purple",
+      "thumbDragging": "Theme.Highlight",
+      "thumbCornerRadius": 3,
+      "thumbMargin": 2
+    },
+    "checkBox": {
+      "foreground": "Theme.Text",
+      "margin": "0,4"
+    },
+    "tabItem": {
+      "padding": "18,10",
+      "borderBottom": "1 DIP",
+      "selectedBackground": "Theme.TabSelected"
+    },
+    "listBox": {
+      "background": "Theme.Input",
+      "border": "Theme.Border",
+      "borderThickness": 1,
+      "padding": 5
+    },
+    "listBoxItem": {
+      "padding": "9,7",
+      "selectedBackground": "Theme.Hover",
+      "hoverBackground": "Theme.Track"
+    },
+    "sectionTitle": {
+      "fontSize": 15,
+      "fontWeight": "Bold",
+      "foreground": "Theme.Highlight",
+      "bottomMargin": 14
+    },
+    "helperText": {
+      "fontSize": 11,
+      "foreground": "Theme.Secondary"
+    },
+    "label": {
+      "foreground": "Theme.Label",
+      "bottomMargin": 5
+    },
+    "inputPrompt": {
+      "width": 400,
+      "height": 190,
+      "centeredOnOwner": true,
+      "resizable": false,
+      "usesCopiedThemePalette": true
+    },
+    "iconContainer": {
+      "headerLogoCanvas": "32x32",
+      "viewbox": "36x36",
+      "hitTestVisible": false
+    }
+  },
+  "motion": {
+    "classification": "EXTRACTED",
+    "tokens": {
+      "tabSlide": {
+        "durationMs": 230,
+        "offsetDip": 26,
+        "easing": "CubicEase/EaseOut",
+        "directionRule": "next index starts at +26; previous index starts at -26",
+        "opacityDurationMs": 190,
+        "opacityEasing": "QuadraticEase/EaseOut"
+      },
+      "themeOrb": {
+        "durationMs": 430,
+        "delayMs": 0,
+        "travelDip": 26,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "moonOpacity": {
+        "durationMs": 220,
+        "delayMs": 0,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "moonScale": {
+        "durationMs": 260,
+        "delayMs": 0,
+        "from": 1,
+        "to": 0.48,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "moonRotation": {
+        "durationMs": 300,
+        "delayMs": 0,
+        "toDegrees": 110,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "sunOpacity": {
+        "durationMs": 300,
+        "delayMs": 70,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "sunScale": {
+        "durationMs": 340,
+        "delayMs": 70,
+        "from": 0.45,
+        "to": 1,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "sunRotation": {
+        "durationMs": 380,
+        "delayMs": 70,
+        "fromDegrees": -75,
+        "toDegrees": 0,
+        "easing": "CubicEase/EaseInOut"
+      },
+      "comboPopup": {
+        "behavior": "PopupAnimation Fade",
+        "durationMs": "WPF default; not explicitly set"
+      },
+      "ambientTick": {
+        "intervalMs": 40,
+        "nominalHz": 25
+      },
+      "batWingSwitch": {
+        "toggleRatePerSecond": 2.1,
+        "interpretation": "parity of floor((elapsedSeconds+phase)*2.1); alternates open/folded"
+      },
+      "batVerticalOscillation": {
+        "amplitudeDip": 7,
+        "angularRateRadiansPerSecond": 0.85
+      },
+      "smokeThrottle": {
+        "minimumIntervalMs": 45
+      },
+      "recordingPulse": {
+        "timerIntervalMs": 250,
+        "opacity": [
+          1,
+          0.48
+        ]
+      }
+    },
+    "reducedMotion": {
+      "classification": "PROPOSED",
+      "recommendation": "Honor prefers-reduced-motion / system reduced motion by disabling continuous bat movement and smoke, and replacing tab/toggle transitions with immediate state changes.",
+      "source": "No reduced-motion implementation exists in source."
+    }
+  },
+  "opacity": {
+    "classification": "EXTRACTED",
+    "ambientBat": 0.24,
+    "smokeStart": 0.82,
+    "buttonDisabled": 0.42,
+    "comboDisabled": 0.45,
+    "recordingPulse": [
+      1,
+      0.48
+    ],
+    "smokeFade": "0.82 * (1 - age/lifetime)"
+  },
+  "pixelArt": {
+    "classification": "EXTRACTED",
+    "logo": {
+      "canvas": "32x32",
+      "primitive": "Rectangle",
+      "colors": "colors.brandStaticLogo.tokens",
+      "staticAcrossThemes": true,
+      "viewbox": "36x36"
+    },
+    "bat": {
+      "pixelDip": 3,
+      "rowCount": 6,
+      "maxRowCharacters": 22,
+      "minSpriteWidthDip": 48,
+      "spriteWidthDip": 66,
+      "spriteHeightDip": 18,
+      "openPattern": [
+        "...##........##...",
+        "..####......####..",
+        ".##################.",
+        "##..##.########.##..##",
+        "....##..##..##..##....",
+        "......##......##......"
+      ],
+      "foldedPattern": [
+        "......##..##......",
+        "....##########....",
+        "..################..",
+        ".##..##.######.##..##.",
+        ".....##..####..##.....",
+        ".......##....##......."
+      ],
+      "smoothingMode": "SmoothingMode.None for ICO raster; WPF bat pixels are rectangles with SnapsToDevicePixels=true"
+    },
+    "iconAsset": {
+      "format": "ICO with one 32x32 PNG-backed image entry",
+      "background": "transparent",
+      "smoothingMode": "System.Drawing.Drawing2D.SmoothingMode.None"
+    },
+    "alignment": "Rectangle edges align to integer WPF coordinates; nearest-neighbor resampling is not explicitly configured."
+  },
+  "themes": {
+    "classification": "EXTRACTED",
+    "defaultMode": "dark",
+    "persistence": "PersistentState.DarkMode, default true; saved with local JSON state.",
+    "toggleBehavior": "Replace the Theme.* brushes; the palette changes immediately while the moon/sun glyphs animate independently.",
+    "logoInvariant": "The header mascot uses literal colors and does not follow either theme palette."
+  },
+  "semanticStates": {
+    "classification": "EXTRACTED",
+    "operations": {
+      "idle": {
+        "color": "Theme.StatusIdle",
+        "label": "OCIOSO"
+      },
+      "recording": {
+        "color": "Theme.StatusRecording",
+        "label": "GRAVANDO",
+        "pulse": true
+      },
+      "countdown": {
+        "color": "Theme.StatusRecording",
+        "label": "PREPARANDO"
+      },
+      "clicking": {
+        "color": "Theme.StatusClicking",
+        "label": "CLICANDO"
+      },
+      "playing": {
+        "color": "Theme.StatusPlaying",
+        "label": "REPRODUZINDO"
+      },
+      "paused": {
+        "color": "Theme.StatusPaused",
+        "label": "PAUSADO"
+      }
+    },
+    "componentStates": {
+      "button": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled"
+      ],
+      "comboBox": [
+        "default",
+        "hover",
+        "keyboard focus within",
+        "disabled"
+      ],
+      "comboBoxItem": [
+        "default",
+        "highlighted",
+        "selected",
+        "disabled"
+      ],
+      "slider": [
+        "default",
+        "hover",
+        "dragging"
+      ],
+      "tabItem": [
+        "default",
+        "selected",
+        "hover"
+      ],
+      "listBoxItem": [
+        "default",
+        "selected",
+        "hover"
+      ]
+    },
+    "absentStates": [
+      "dedicated validation-error visual token",
+      "dedicated keyboard-focus template for Button",
+      "reduced-motion mode"
+    ]
+  },
+  "sourcePolicy": {
+    "classificationRules": {
+      "EXTRACTED": "Literal or behavior directly present in the inspected source.",
+      "DERIVED": "Arithmetic or factual inference documented with the derivation.",
+      "PROPOSED": "New portability or accessibility recommendation, not present in the application."
+    }
+  }
+}
+

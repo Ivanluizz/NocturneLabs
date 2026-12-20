@@ -1,0 +1,163 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "PATH": "${env:LOCALAPPDATA}\\dotnet;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Java\\jdk-21.0.13.1+2\\bin;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Node\\node-v24.23.0-win-x64;${env:APPDATA}\\npm;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\GCM;${env:LOCALAPPDATA}\\Programs\\NocturneLabs\\toolchain\\Git\\cmd;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "NocturneCouple: Iniciar ambiente local",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\start-emulators.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "nocturnecouple-emulators",
+        "pattern": [{ "regexp": ".*" }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting emulators:",
+          "endsPattern": "All emulators ready"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "group": { "kind": "build", "isDefault": false }
+    },
+    {
+      "label": "NocturneCouple: Preparar dados de teste",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\prepare-emulator.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "NocturneCouple: Abrir no navegador",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "start", "", "http://127.0.0.1:5000"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "never", "panel": "shared" }
+    },
+    {
+      "label": "NocturneCouple: Executar testes",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\prepare-emulator.mjs", "--run-tests"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "group": "test"
+    },
+    {
+      "label": "NocturneCouple: Verificar segurança",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\audit-local.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NocturneCouple: Parar ambiente local",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\stop-emulators.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NocturneCouple: Publicar no Firebase",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\deploy-hosting.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneCouple" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "NocturneCouple: Abrir ambiente local",
+      "dependsOn": [
+        "NocturneCouple: Iniciar ambiente local",
+        "NocturneCouple: Preparar dados de teste",
+        "NocturneCouple: Abrir no navegador"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "NocturneMacro: Restaurar dependências",
+      "type": "process",
+      "command": "dotnet.exe",
+      "args": ["restore", "${workspaceFolder}\\NocturneMacro\\NocturneMacro.slnx"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneMacro" },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "NocturneMacro: Compilar",
+      "type": "process",
+      "command": "dotnet.exe",
+      "args": ["build", "${workspaceFolder}\\NocturneMacro\\NocturneMacro.slnx", "--no-restore"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneMacro" },
+      "dependsOn": "NocturneMacro: Restaurar dependências",
+      "dependsOrder": "sequence",
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "NocturneMacro: Executar aplicativo",
+      "type": "process",
+      "command": "dotnet.exe",
+      "args": ["run", "--project", "${workspaceFolder}\\NocturneMacro\\src\\NocturneMacro.App\\NocturneMacro.App.csproj", "--no-build"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneMacro" },
+      "dependsOn": "NocturneMacro: Compilar",
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "NocturneMacro: Executar testes",
+      "type": "process",
+      "command": "dotnet.exe",
+      "args": ["test", "${workspaceFolder}\\NocturneMacro\\NocturneMacro.slnx", "--no-build"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneMacro" },
+      "dependsOn": "NocturneMacro: Compilar",
+      "dependsOrder": "sequence",
+      "problemMatcher": "$msCompile",
+      "group": "test"
+    },
+    {
+      "label": "NocturneMacro: Gerar Release",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneMacro\\scripts\\build-release.mjs"],
+      "options": { "cwd": "${workspaceFolder}\\NocturneMacro" },
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "NocturneLabs: Verificar ambiente",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\scripts\\verify-environment.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "NocturneLabs: Executar verificações dos projetos",
+      "dependsOn": ["NocturneMacro: Executar testes", "NocturneCouple: Executar testes"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "NocturneLabs: Auditar arquivos para publicação",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["${workspaceFolder}\\NocturneCouple\\scripts\\audit-local.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

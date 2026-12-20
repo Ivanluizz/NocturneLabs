@@ -1,0 +1,855 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nocturnemacro.local/design-system/1.0.0/design-tokens.schema.json",
+  "title": "Nocturne Design System tokens",
+  "description": "Valida estrutura, tipos, classificacao e referencias do pacote de tokens Nocturne 1.0.0.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "metadata",
+    "colors",
+    "typography",
+    "spacing",
+    "borders",
+    "radii",
+    "sizing",
+    "layout",
+    "components",
+    "motion",
+    "opacity",
+    "pixelArt",
+    "themes",
+    "semanticStates",
+    "sourcePolicy"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "sourceApplication",
+        "extractionDate",
+        "language",
+        "evidenceLabels",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "Nocturne Design System"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.0\\.0$"
+        },
+        "sourceApplication": {
+          "type": "string"
+        },
+        "extractionDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "language": {
+          "type": "string",
+          "const": "pt-BR"
+        },
+        "evidenceLabels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "EXTRACTED",
+              "DERIVED",
+              "PROPOSED"
+            ]
+          },
+          "minItems": 3
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "primitives",
+        "themes",
+        "brandStaticLogo",
+        "fallbackLiterals"
+      ],
+      "properties": {
+        "primitives": {
+          "type": "object",
+          "required": [
+            "dark",
+            "light",
+            "brand"
+          ],
+          "properties": {
+            "dark": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/primitiveColor"
+              }
+            },
+            "light": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/primitiveColor"
+              }
+            },
+            "brand": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/primitiveColor"
+              }
+            }
+          }
+        },
+        "themes": {
+          "type": "object",
+          "required": [
+            "dark",
+            "light"
+          ],
+          "properties": {
+            "dark": {
+              "$ref": "#/$defs/themePalette"
+            },
+            "light": {
+              "$ref": "#/$defs/themePalette"
+            }
+          }
+        },
+        "brandStaticLogo": {
+          "type": "object",
+          "required": [
+            "description",
+            "tokens",
+            "source"
+          ],
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "tokens": {
+              "type": "object",
+              "required": [
+                "border",
+                "bodyAndWings",
+                "silhouette",
+                "eyesAndBand",
+                "nose",
+                "hatCrown"
+              ],
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^\\{colors\\.primitives\\.brand\\.[A-Za-z][A-Za-z0-9]*\\}$"
+              }
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "fallbackLiterals": {
+          "type": "object",
+          "required": [
+            "classification",
+            "note",
+            "values",
+            "source"
+          ],
+          "properties": {
+            "classification": {
+              "const": "EXTRACTED"
+            },
+            "note": {
+              "type": "string"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/hexColor"
+              }
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "classification",
+        "family",
+        "fallback",
+        "sizesDip",
+        "weights",
+        "conventions"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "family": {
+          "type": "object",
+          "required": [
+            "value",
+            "source"
+          ],
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "fallback": {
+          "type": "object",
+          "required": [
+            "value",
+            "classification",
+            "reason"
+          ],
+          "properties": {
+            "value": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "classification": {
+              "const": "PROPOSED"
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        },
+        "sizesDip": {
+          "type": "object"
+        },
+        "weights": {
+          "type": "object"
+        },
+        "conventions": {
+          "type": "object"
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "required": [
+        "classification",
+        "units",
+        "extracted",
+        "proposed"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "units": {
+          "type": "string"
+        },
+        "extracted": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "proposed": {
+          "type": "object"
+        }
+      }
+    },
+    "borders": {
+      "type": "object",
+      "required": [
+        "classification",
+        "widthDip",
+        "windowResizeBorderDip",
+        "tabUnderline",
+        "thumbMargin",
+        "sliderThumbBorder"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "widthDip": {
+          "type": "object"
+        },
+        "windowResizeBorderDip": {
+          "type": "number"
+        },
+        "tabUnderline": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "thumbMargin": {
+          "type": "number"
+        },
+        "sliderThumbBorder": {
+          "type": "number"
+        }
+      }
+    },
+    "radii": {
+      "type": "object",
+      "required": [
+        "classification",
+        "card",
+        "button",
+        "scrollThumb",
+        "themeToggleTrack",
+        "window",
+        "source"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "card": {
+          "type": "number"
+        },
+        "button": {
+          "type": "number"
+        },
+        "scrollThumb": {
+          "type": "number"
+        },
+        "themeToggleTrack": {
+          "type": "number"
+        },
+        "window": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "sizing": {
+      "type": "object",
+      "required": [
+        "classification",
+        "window",
+        "headerHeight",
+        "footerHeight",
+        "headerColumns",
+        "headerLogo",
+        "themeToggle",
+        "controls"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "window": {
+          "type": "object"
+        },
+        "headerHeight": {
+          "type": "number"
+        },
+        "footerHeight": {
+          "type": "number"
+        },
+        "headerColumns": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "headerLogo": {
+          "type": "object"
+        },
+        "themeToggle": {
+          "type": "object"
+        },
+        "controls": {
+          "type": "object"
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "classification",
+        "windowRows",
+        "layers",
+        "autoClicker",
+        "recorder",
+        "source"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "windowRows": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "z"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "z": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "autoClicker": {
+          "type": "object"
+        },
+        "recorder": {
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": [
+        "classification",
+        "card",
+        "primaryButton",
+        "secondaryButton",
+        "dangerButton",
+        "textBox",
+        "comboBox",
+        "comboBoxItem",
+        "slider",
+        "scrollBar",
+        "checkBox",
+        "tabItem",
+        "listBox",
+        "listBoxItem",
+        "sectionTitle",
+        "helperText",
+        "label",
+        "inputPrompt",
+        "iconContainer"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "card": {
+          "type": "object"
+        },
+        "primaryButton": {
+          "type": "object"
+        },
+        "secondaryButton": {
+          "type": "object"
+        },
+        "dangerButton": {
+          "type": "object"
+        },
+        "textBox": {
+          "type": "object"
+        },
+        "comboBox": {
+          "type": "object"
+        },
+        "comboBoxItem": {
+          "type": "object"
+        },
+        "slider": {
+          "type": "object"
+        },
+        "scrollBar": {
+          "type": "object"
+        },
+        "checkBox": {
+          "type": "object"
+        },
+        "tabItem": {
+          "type": "object"
+        },
+        "listBox": {
+          "type": "object"
+        },
+        "listBoxItem": {
+          "type": "object"
+        },
+        "sectionTitle": {
+          "type": "object"
+        },
+        "helperText": {
+          "type": "object"
+        },
+        "label": {
+          "type": "object"
+        },
+        "inputPrompt": {
+          "type": "object"
+        },
+        "iconContainer": {
+          "type": "object"
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "classification",
+        "tokens",
+        "reducedMotion"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "tokens": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "reducedMotion": {
+          "type": "object",
+          "required": [
+            "classification",
+            "recommendation",
+            "source"
+          ],
+          "properties": {
+            "classification": {
+              "const": "PROPOSED"
+            },
+            "recommendation": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "type": "object",
+      "required": [
+        "classification",
+        "ambientBat",
+        "smokeStart",
+        "buttonDisabled",
+        "comboDisabled",
+        "recordingPulse",
+        "smokeFade"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "ambientBat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "smokeStart": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "buttonDisabled": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "comboDisabled": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "recordingPulse": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "smokeFade": {
+          "type": "string"
+        }
+      }
+    },
+    "pixelArt": {
+      "type": "object",
+      "required": [
+        "classification",
+        "logo",
+        "bat",
+        "iconAsset",
+        "alignment"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "logo": {
+          "type": "object"
+        },
+        "bat": {
+          "type": "object",
+          "required": [
+            "pixelDip",
+            "rowCount",
+            "maxRowCharacters",
+            "minSpriteWidthDip",
+            "spriteWidthDip",
+            "spriteHeightDip",
+            "openPattern",
+            "foldedPattern",
+            "smoothingMode"
+          ],
+          "properties": {
+            "pixelDip": {
+              "type": "number"
+            },
+            "rowCount": {
+              "type": "integer"
+            },
+            "maxRowCharacters": {
+              "type": "integer"
+            },
+            "minSpriteWidthDip": {
+              "type": "number"
+            },
+            "spriteWidthDip": {
+              "type": "number"
+            },
+            "spriteHeightDip": {
+              "type": "number"
+            },
+            "openPattern": {
+              "$ref": "#/$defs/pixelRows"
+            },
+            "foldedPattern": {
+              "$ref": "#/$defs/pixelRows"
+            },
+            "smoothingMode": {
+              "type": "string"
+            }
+          }
+        },
+        "iconAsset": {
+          "type": "object"
+        },
+        "alignment": {
+          "type": "string"
+        }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "required": [
+        "classification",
+        "defaultMode",
+        "persistence",
+        "toggleBehavior",
+        "logoInvariant"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "defaultMode": {
+          "enum": [
+            "dark",
+            "light"
+          ]
+        },
+        "persistence": {
+          "type": "string"
+        },
+        "toggleBehavior": {
+          "type": "string"
+        },
+        "logoInvariant": {
+          "type": "string"
+        }
+      }
+    },
+    "semanticStates": {
+      "type": "object",
+      "required": [
+        "classification",
+        "operations",
+        "componentStates",
+        "absentStates"
+      ],
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "operations": {
+          "type": "object"
+        },
+        "componentStates": {
+          "type": "object"
+        },
+        "absentStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sourcePolicy": {
+      "type": "object",
+      "required": [
+        "classificationRules"
+      ],
+      "properties": {
+        "classificationRules": {
+          "type": "object",
+          "required": [
+            "EXTRACTED",
+            "DERIVED",
+            "PROPOSED"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "classification": {
+      "enum": [
+        "EXTRACTED",
+        "DERIVED",
+        "PROPOSED"
+      ]
+    },
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "primitiveColor": {
+      "type": "object",
+      "required": [
+        "value",
+        "type",
+        "classification",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "type": {
+          "const": "color"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "themePalette": {
+      "type": "object",
+      "required": [
+        "mode",
+        "source",
+        "tokens"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "object",
+          "minProperties": 41,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "$value",
+              "$type",
+              "semantic",
+              "components",
+              "classification",
+              "source"
+            ],
+            "properties": {
+              "$value": {
+                "type": "string",
+                "pattern": "^\\{colors\\.primitives\\.(dark|light)\\.[A-Za-z][A-Za-z0-9]*\\}$"
+              },
+              "$type": {
+                "const": "color"
+              },
+              "semantic": {
+                "type": "string"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "classification": {
+                "$ref": "#/$defs/classification"
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "pixelRows": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "pattern": "^[.#]{18,22}$"
+      }
+    }
+  }
+}
+

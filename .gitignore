@@ -1,5 +1,9 @@
-# Configurações específicas de instalações
+# Configuração local e credenciais
 **/.firebaserc
+**/.npmrc
+!**/.npmrc.example
+**/.nuget/NuGet.Config
+**/nuget.config.local
 **/firebase-config.local.js
 **/firestore.rules.local
 **/.env
@@ -11,24 +15,63 @@
 **/*.pem
 **/*.pfx
 **/*.key
-# Backups e dados pessoais
+**/*.keystore
+**/*.jks
+
+# Dados privados, financeiros e de teste locais
 **/*backup*.json
 **/*Backup*.json
 **/backups/
 **/private/
 **/data/
+**/logs/
+**/recordings/
+**/firebase-export*/
+**/emulator-export/
+**/emulator-data/
 **/*.xlsx
 **/*.xls
+**/*.csv
+**/*.tsv
 **/*.sqlite
 **/*.db
-# Build e cache
+**/profiles*.json
+
+# Dependências restauráveis, caches e resultados de compilação
 **/.firebase/
+**/.npm/
+**/.cache/
 **/firebase-debug*.log
+**/*debug*.log
+**/*.log
 **/node_modules/
 **/bin/
 **/obj/
-**/__pycache__/
-**/.venv/
+**/artifacts/
+**/release/
+**/TestResults/
+**/coverage/
 **/dist/
 **/build/
+**/.vs/
+**/.idea/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.DS_Store
+**/Thumbs.db
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.user
+**/*.suo
+**/*.cache
+**/*.crdownload
+
+# Pacotes e binários gerados
 **/*.zip
+**/*.exe
+**/*.dll
+**/*.pdb
+**/*.msi
+**/*.nupkg
