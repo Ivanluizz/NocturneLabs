@@ -6,6 +6,10 @@ body > .bat { display: none; }
 .nocturne-bat { position: absolute; left: 0; top: 0; width: 56px; height: 24px; opacity: .24; will-change: transform; }
 .nocturne-bat svg { position: absolute; width: 56px; height: 24px; shape-rendering: crispEdges; }
 .nocturne-bat .folded { visibility: hidden; }
+.build-version { color: var(--theme-secondary); font-size: 10px; }
+.update-notice { position: fixed; right: 16px; bottom: 16px; z-index: 15; max-width: min(420px, calc(100vw - 32px)); display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--theme-border); border-radius: 4px; color: var(--theme-text); background: var(--theme-panel); box-shadow: 0 5px 20px #0005; font-size: 12px; }
+.update-notice button { flex: none; }
+@media (max-width: 480px) { .update-notice { align-items: stretch; flex-direction: column; } }
 .nocturne-smoke { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
 .nocturne-smoke i { position: absolute; width: var(--size); height: var(--size); background: var(--color); animation: nocturne-smoke var(--life) ease-out forwards; }
 @keyframes nocturne-smoke { from { opacity: .82; transform: translate(0,0); } to { opacity: 0; transform: translate(var(--dx),var(--dy)); } }

@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {createInterface} from 'node:readline/promises';
 import {stdin,stdout} from 'node:process';
 const dir=path.dirname(fileURLToPath(import.meta.url));
-for(const script of ['prepare-hosting.mjs','verify-hosting-candidate.mjs','test-hosting-candidate.mjs']){
+for(const script of ['prepare-hosting.mjs','verify-hosting-candidate.mjs','test-hosting-candidate.mjs','test-version-update.mjs']){
  const result=spawnSync(process.execPath,[path.join(dir,script)],{stdio:'inherit'});
  if(result.error||result.status!==0)throw Error('Publicação bloqueada. Resolva as pendências da validação antes de autorizar um deploy.');
 }
